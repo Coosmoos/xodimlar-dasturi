@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>O'zbekko'mir xodimlari (sinov)</title>
+<style>
+:root{--ink:#1c2126;--ink2:#58616b;--line:#dde1e5;--bg:#f1f3f4;--card:#fff;--act:#1f5fae;--good:#0a8a0a;--bad:#c93434;--run:#2a78d6;--track:#e4e8eb}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3,p{margin:0}h2{font-size:18px}h3{font-size:16px}
+button,input,select,textarea{font:inherit;color:inherit}
+input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;padding:11px 12px;border:1px solid #aab2ba;border-radius:8px;background:#fff}
+textarea{min-height:96px;resize:vertical}
+label{display:block;font-size:14px;color:var(--ink2)}label>*{margin-top:4px}
+button{cursor:pointer;border:1px solid #aab2ba;background:#fff;border-radius:8px;padding:9px 14px;min-height:44px}
+button.asos{background:var(--act);border-color:var(--act);color:#fff;font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #8db8ec;outline-offset:1px}
+.demo{background:#ffe9a8;text-align:center;font-size:13px;padding:4px 12px}
+header{background:var(--ink);color:#fff;padding:12px 16px}
+.bosh{max-width:1080px;margin:auto;display:flex;gap:10px;align-items:center}
+.bosh>div{flex:1;min-width:0}.bosh b{display:block;line-height:1.25}.bosh span{font-size:13px;color:#c3cad1}
+header button{background:transparent;color:#fff;border-color:#59626b;padding:6px 12px;font-size:14px}
+nav button{border:0;border-radius:0;background:none}
+main{max-width:1080px;margin:auto;padding:16px;display:grid;gap:16px}
+.tor{max-width:680px;width:100%}
+.karta{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0;align-content:start}
+.ikki{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.kich{font-size:14px;color:var(--ink2)}
+.katta{font-size:34px;font-weight:700;line-height:1.15}
+.qator{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+.qator.jami{border-top:1px solid var(--line);padding-top:10px;font-weight:700}
+.son{font-variant-numeric:tabular-nums;white-space:nowrap}
+.yol{height:10px;background:var(--track);border-radius:5px;overflow:hidden;display:flex;gap:2px}
+.yol i{display:block;height:100%;background:var(--run)}
+.hal{background:var(--good)!important}.rad{background:var(--bad)!important}.jar{background:var(--run)!important}
+.izoh{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}.izoh i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.sonlar{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
+.sonlar div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink2)}
+.sonlar b{display:block;font-size:26px;line-height:1.2;color:var(--ink)}
+.tanlov{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tanlov button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tanlov select{width:auto;min-height:44px}
+.mur{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px}
+.mur:first-of-type{border-top:0;padding-top:0}
+.mur p{overflow-wrap:anywhere;white-space:pre-line}
+.bel{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}.bel i{width:10px;height:10px;border-radius:50%}
+.otgan{color:var(--bad);font-weight:600}
+.javob{background:var(--bg);border-radius:8px;padding:10px 12px}
+summary{cursor:pointer;color:var(--act);font-size:14px;padding:6px 0}
+ol{margin:4px 0 0;padding-left:20px;font-size:14px}
+table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--ink2);font-weight:500}td,th{padding:7px 6px 7px 0;border-bottom:1px solid var(--line)}td.son,th.son{text-align:right}
+input[type=range]{width:100%;height:32px;accent-color:var(--act)}
+.bel2{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)}.bel2 input{width:20px;height:20px;margin:0}
+#xabar{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:460px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;z-index:5}
+#xabar:empty{display:none}
+.kir{max-width:380px;margin:8vh auto 0;padding:16px}
+/* Telefon: menyu pastda, barmoq yetadigan joyda */
+@media (max-width:899px){
+aside{display:contents}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:2;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav div{display:flex}
+nav button{flex:1;min-height:58px;padding:6px 2px;font-size:14px;color:var(--ink2);border-top:3px solid transparent}
+nav button[aria-current]{color:var(--ink);font-weight:700;border-color:var(--act)}
+main{padding-bottom:84px}
+#xabar{bottom:74px}
+.mur .tanlov button{flex:1 1 45%}
+}
+/* Kompyuter: menyu chapda, murojaat matni va javob maydoni yonma-yon */
+@media (min-width:900px){
+.qobiq{display:grid;grid-template-columns:240px minmax(0,1fr)}
+aside{background:var(--ink);position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.bosh{flex-wrap:wrap}.bosh>div{flex:1 0 100%;padding-bottom:6px}.bosh button{flex:1}
+nav{padding:8px 0}
+nav button{display:block;width:100%;text-align:left;color:#c3cad1;padding:12px 16px;border-left:4px solid transparent}
+nav button:hover{background:#2a3138}
+nav button[aria-current]{color:#fff;font-weight:600;background:#2f3740;border-color:#6fa8ea}
+main{width:100%;max-width:1240px;margin:0;padding:24px;align-content:start}
+.mur.ish{grid-template-columns:minmax(0,1fr) 420px;column-gap:24px}
+.mur.ish>*{grid-column:1}.mur.ish>.karta{grid-column:2;grid-row:1/span 6;align-self:start}
+}
+</style>
+</head>
+<body>
+<div class="demo">Sinov namunasi, rasmiy xizmat emas. Barcha ism va raqamlar o'ylab topilgan.</div>
+<div id="app"></div>
+<div id="xabar" role="status"></div>
+<script>
+const API = 'https://script.google.com/macros/s/AKfycbw6U12gtOxhJpT51N4HwT2HjsoLgNLIPyjyRDu8qFJkfUEc5cbLe-9fcD2H8048Zexx/exec';
+let D = null, token = '', tab = '', davr = 30, filtr = 'menda', filial = '', oy = '', band = false;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+const pul = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ' ') + " so'm";
+const OYLAR = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Sentabr','Oktabr','Noyabr','Dekabr'];
+const oyNomi = o => OYLAR[+o.slice(5, 7) - 1];
+const sana = s => +s.slice(8, 10) + '-' + oyNomi(s).toLowerCase() + s.slice(10);
+const kunFarq = (a, b) => Math.round((Date.parse(a.slice(0, 10)) - Date.parse(b.slice(0, 10))) / 864e5);
+const guruh = m => m.holat === 'Hal qilindi' ? 'hal' : m.holat === 'Rad etildi' ? 'rad' : 'jar';
+const foiz = (a, b) => b ? Math.round(a / b * 100) : 0;
+const TARTIB = [['hal', 'Hal qilindi'], ['jar', 'Jarayonda'], ['rad', 'Rad etildi']];
+
+let xt;
+function xabar(s) { $('#xabar').textContent = s; clearTimeout(xt); xt = setTimeout(() => $('#xabar').textContent = '', 5000); }
+function saqla(t) { token = t; try { t ? sessionStorage.setItem('t', t) : sessionStorage.removeItem('t'); } catch (e) {} }
+
+function chaqir(nom, args, ok) {
+  if (band) return;
+  band = true;
+  document.querySelectorAll('button').forEach(b => b.disabled = true);
+  const tugadi = () => { band = false; document.querySelectorAll('button').forEach(b => b.disabled = false); };
+  // credentials: 'omit' muhim: telefondagi bir nechta Google akkaunt aralashib ketmaydi.
+  fetch(API, { method: 'POST', credentials: 'omit', body: JSON.stringify({ nom, args }) })
+    .then(r => r.json())
+    .catch(() => ({ xato: "Serverga ulanib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring." }))
+    .then(r => {
+      tugadi();
+      if (!r.xato) ok(r.natija);
+      else if (/KIRISH_KERAK/.test(r.xato)) { saqla(''); D = null; chiz(); xabar('Qaytadan kiring.'); }
+      else xabar(r.xato);
+    });
+}
+const yangila = (matn) => r => { D = r; chiz(); if (matn) xabar(matn); };
+
+// ---------- Oylik formulasi: koeffitsiyentlar "Sozlama" varag'ida ----------
+function hisob(o, plan) {
+  const s = D.sozlama, n = k => Number(String(o[k]).replace(',', '.'));
+  const ishlagan = n('norma_kun') - n('qoldirilgan_kun');
+  const asosiy = n('tarif') * ishlagan / n('norma_kun');
+  const ustama = asosiy * n('ustama_foiz') / 100;
+  const mukofot = plan < s.mukofot_min_plan ? 0 : asosiy * s.mukofot_foiz / 100 * Math.min(plan, s.mukofot_max_plan) / 100;
+  const jami = asosiy + ustama + mukofot, ushlanma = jami * s.ushlanma_foiz / 100;
+  return { ishlagan, asosiy, ustama, mukofot, jami, ushlanma, qolga: jami - ushlanma };
+}
+function tolovSanasi(o) {
+  const [y, m] = o.split('-').map(Number);
+  return D.sozlama.tolov_kuni + '-' + OYLAR[m % 12].toLowerCase() + ' ' + (m === 12 ? y + 1 : y);
+}
+
+// ---------- Umumiy bo'laklar ----------
+const chiziq = (nom, f) => `<div><div class="qator"><span>${nom}</span><b class="son">${f}%</b></div><div class="yol" role="img" aria-label="${nom}: ${f} foiz"><i style="width:${Math.min(f, 100)}%"></i></div></div>`;
+function holatChiziq(r) {
+  const n = k => r.filter(m => guruh(m) === k).length;
+  return `<div class="yol" role="img" aria-label="${TARTIB.map(([k, t]) => t + ' ' + n(k)).join(', ')}">${TARTIB.map(([k, t]) => n(k) ? `<i class="${k}" title="${t}: ${n(k)}" style="flex:${n(k)}"></i>` : '').join('')}</div>`;
+}
+const izohlar = r => `<div class="izoh">${TARTIB.map(([k, t]) => `<span><i class="${k}"></i>${t}${r ? ': <b>' + r.filter(m => guruh(m) === k).length + '</b>' : ''}</span>`).join('')}</div>`;
+const davrda = r => r.filter(m => kunFarq(D.bugun, m.sana) < davr);
+const davrTugma = () => `<div class="tanlov" role="group" aria-label="Davr">${[[7, 'Hafta'], [30, 'Oy'], [365, 'Yil']].map(([k, t]) => `<button data-davr="${k}" aria-pressed="${davr === k}">${t}</button>`).join('')}</div>`;
+
+function muddat(m) {
+  if (guruh(m) !== 'jar') return '';
+  const q = kunFarq(m.muddat, D.bugun);
+  return q < 0 ? `<span class="otgan">Muddati ${-q} kun o'tgan</span>` : q === 0 ? '<span class="otgan">Bugun oxirgi kun</span>' : `<span>Javobgacha ${q} kun</span>`;
+}
+function murojaat(m) {
+  const boshqaruv = D.men.rol !== 'xodim';
+  const menda = boshqaruv && m.kimda === D.men.rol && guruh(m) === 'jar';
+  return `<article class="mur${menda ? ' ish' : ''}">
+    <div class="qator"><b>${esc(m.tur)}: ${esc(m.mavzu)}</b><span class="bel"><i class="${guruh(m)}"></i>${esc(m.holat)}</span></div>
+    <div class="kich izoh"><span>${esc(m.id)}</span>${boshqaruv ? `<span>${esc(m.ism)}, ${m.filial}-filial</span>` : ''}<span>${sana(m.sana.slice(0, 10))}</span>${muddat(m)}</div>
+    <p>${esc(m.matn)}</p>
+    ${m.javob ? `<div class="javob"><b class="kich">Javob</b><p>${esc(m.javob)}</p></div>` : ''}
+    <details><summary>Bosqichlari</summary><ol>${m.tarix.map(t => `<li>${esc(t.amal)}, ${esc(t.kim)}, ${sana(t.sana)}${t.izoh ? '<br><span class="kich">' + esc(t.izoh) + '</span>' : ''}</li>`).join('')}</ol></details>
+    ${menda ? `<div class="karta" style="background:var(--bg)">
+      <label>Javob yoki sabab<textarea id="j_${m.id}"></textarea></label>
+      <div class="tanlov">${m.holat !== "Ko'rilmoqda" ? `<button data-amal="qabul" data-id="${m.id}">Qabul qilish</button>` : ''}
+      <button class="asos" data-amal="hal" data-id="${m.id}">Hal qilindi</button>
+      <button data-amal="rad" data-id="${m.id}">Rad etish</button>
+      ${D.men.rol === 'filial' ? `<button data-amal="uzat" data-id="${m.id}">Markazga uzatish</button>` : ''}</div></div>` : ''}
+  </article>`;
+}
+
+// ---------- Xodim ekranlari ----------
+function planlar() {
+  const o = D.oylik[D.oylik.length - 1], r = D.rejalar.filter(x => x.oy === (o || {}).oy);
+  const yig = (a, k) => a.reduce((s, x) => s + Number(x[k]), 0), f = r.filter(x => x.filial === D.men.filial);
+  return chiziq('Mening planim', Number(o.plan_foiz)) + chiziq(D.men.filial + '-filial plani', foiz(yig(f, 'amalda_tonna'), yig(f, 'reja_tonna'))) +
+    chiziq('Korxona plani', foiz(yig(r, 'amalda_tonna'), yig(r, 'reja_tonna')));
+}
+function asosiy() {
+  const o = D.oylik[D.oylik.length - 1], y = D.yangiliklar[0], ochiq = D.murojaatlar.filter(m => guruh(m) === 'jar');
+  return `<div class="ikki">
+    ${o ? `<section class="karta"><h2>${oyNomi(o.oy)} oyligi, taxminan</h2><div class="katta son">${pul(hisob(o, +o.plan_foiz).qolga)}</div>
+      <p class="kich">Qo'lga tegadigan summa. To'lov kuni: ${tolovSanasi(o.oy)}.</p><button data-tab="oylik">Qanday hisoblandi</button></section>
+    <section class="karta"><h2>Plan bajarilishi, ${oyNomi(o.oy).toLowerCase()}</h2>${planlar()}</section>` : `<section class="karta"><p>Oylik ma'lumoti hali kiritilmagan.</p></section>`}
+    <section class="karta"><h2>Ochiq murojaatlarim: ${ochiq.length}</h2>${ochiq.slice(-3).reverse().map(m => `<div class="qator"><span>${esc(m.tur)}: ${esc(m.mavzu)}<br><span class="kich">${muddat(m)}</span></span><span class="bel"><i class="jar"></i>${esc(m.holat)}</span></div>`).join('')}<button data-tab="murojaat">Murojaat yuborish</button></section>
+    ${y ? `<section class="karta"><h2>So'nggi yangilik</h2><h3>${esc(y.sarlavha)}</h3><p>${esc(y.matn)}</p><p class="kich">${sana(y.sana.slice(0, 10))}</p></section>` : ''}
+  </div>`;
+}
+function oylikEkran() {
+  if (!D.oylik.length) return `<section class="karta"><p>Oylik ma'lumoti hali kiritilmagan.</p></section>`;
+  const oxirgi = D.oylik[D.oylik.length - 1], o = D.oylik.find(x => x.oy === oy) || oxirgi, h = hisob(o, +o.plan_foiz), s = D.sozlama;
+  const q = (nom, izoh, n) => `<div class="qator"><span>${nom}<br><span class="kich">${izoh}</span></span><span class="son">${n}</span></div>`;
+  return `<div class="tanlov" role="group" aria-label="Oy">${D.oylik.map(x => `<button data-oy="${x.oy}" aria-pressed="${x === o}">${oyNomi(x.oy)}</button>`).join('')}</div>
+  <div class="ikki"><section class="karta"><h2>${oyNomi(o.oy)}${o === oxirgi ? ', taxminiy hisob' : ''}</h2>
+    ${q('Asosiy oylik', `${pul(o.tarif)} × ${h.ishlagan} / ${o.norma_kun} kun`, pul(h.asosiy))}
+    ${q('Ustama', `asosiy oylikning ${o.ustama_foiz}%`, '+ ' + pul(h.ustama))}
+    ${q('Plan mukofoti', +o.plan_foiz < s.mukofot_min_plan ? `plan ${o.plan_foiz}%, ${s.mukofot_min_plan}% dan past` : `asosiyning ${s.mukofot_foiz}% × plan ${Math.min(o.plan_foiz, s.mukofot_max_plan)}%`, '+ ' + pul(h.mukofot))}
+    ${q('Ushlanma', `jami ${pul(h.jami)} dan ${s.ushlanma_foiz}%`, '− ' + pul(h.ushlanma))}
+    <div class="qator jami"><span>Qo'lga tegadi</span><span class="son">${pul(h.qolga)}</span></div>
+    <p class="kich">To'lov kuni: ${tolovSanasi(o.oy)}. Formula namunaviy, haqiqiy koeffitsiyentlarni buxgalteriya kiritadi.</p></section>
+  <section class="karta"><h2>Planim o'zgarsa-chi?</h2>
+    <label for="sur">Plan bajarilishi: <b id="surF">${o.plan_foiz}%</b></label><input type="range" id="sur" min="50" max="130" value="${o.plan_foiz}">
+    <div class="katta son" id="surN">${pul(h.qolga)}</div><p class="kich">Mukofot ${s.mukofot_min_plan}% dan boshlab yoziladi va ${s.mukofot_max_plan}% gacha oshadi.</p></section></div>`;
+}
+function murojaatEkran() {
+  const r = davrda(D.murojaatlar);
+  return `<div class="ikki"><section class="karta"><h2>Yangi murojaat</h2>
+    <label>Turi<select id="tur">${Object.entries(D.muddatlar).map(([t, k]) => `<option value="${esc(t)}">${esc(t)} (javob ${k} kun ichida)</option>`).join('')}</select></label>
+    <label>Mavzu<select id="mavzu">${D.mavzular.map(t => `<option>${esc(t)}</option>`).join('')}</select></label>
+    <label>Matn<textarea id="matn" maxlength="3000"></textarea></label>
+    <label class="bel2" id="markazL"><input type="checkbox" id="markazga">To'g'ridan-to'g'ri markazga, filial ko'rmaydi</label>
+    <p class="kich" id="goyaI" hidden>G'oya innovatsiya bo'limiga boradi.</p>
+    <button class="asos" id="yubor">Yuborish</button></section>
+  <section class="karta"><h2>Murojaatlarim natijasi</h2>${davrTugma()}<div><span class="katta">${r.length}</span> ta murojaat</div>${r.length ? holatChiziq(r) + izohlar(r) : '<p class="kich">Bu davrda murojaat yubormagansiz.</p>'}</section></div>
+  <section class="karta"><h2>Barcha murojaatlarim</h2>${D.murojaatlar.slice().reverse().map(murojaat).join('') || '<p class="kich">Hali murojaat yo\'q.</p>'}</section>`;
+}
+
+// ---------- Filial va markaz ekranlari ----------
+function royxat() {
+  const F = { menda: m => m.kimda === D.men.rol && guruh(m) === 'jar', ochiq: m => guruh(m) === 'jar', yopiq: m => guruh(m) !== 'jar' };
+  const asos = D.murojaatlar.filter(m => !filial || m.filial === filial), r = asos.filter(F[filtr]);
+  r.sort((a, b) => filtr === 'yopiq' ? b.sana.localeCompare(a.sana) : a.muddat.localeCompare(b.muddat));
+  return `<div class="tanlov">${[['menda', 'Mening navbatim'], ['ochiq', 'Barcha ochiq'], ['yopiq', 'Yopilgan']].map(([k, t]) => `<button data-filtr="${k}" aria-pressed="${filtr === k}">${t} (${asos.filter(F[k]).length})</button>`).join('')}
+    ${D.men.rol === 'markaz' ? `<select id="filial" aria-label="Filial"><option value="">Barcha filiallar</option>${[1,2,3,4,5,6,7,8].map(f => `<option value="${f}" ${filial === '' + f ? 'selected' : ''}>${f}-filial</option>`).join('')}</select>` : ''}</div>
+  <section class="karta">${r.map(murojaat).join('') || '<p class="kich">Bu yerda murojaat yo\'q.</p>'}</section>`;
+}
+function tahlil() {
+  const r = davrda(D.murojaatlar), markaz = D.men.rol === 'markaz', n = k => r.filter(m => guruh(m) === k).length;
+  const kech = D.murojaatlar.filter(m => guruh(m) === 'jar' && m.muddat < D.bugun).length;
+  const sana_ = (k, a) => { const s = {}; a.forEach(m => (s[m[k]] = s[m[k]] || []).push(m)); return Object.entries(s).sort((x, y) => y[1].length - x[1].length); };
+  const eng = Math.max(1, ...sana_('filial', r).map(x => x[1].length)), mv = sana_('mavzu', r), engM = mv.length ? mv[0][1].length : 1;
+  const oxOy = D.rejalar.map(x => x.oy).sort().pop(), reja = D.rejalar.filter(x => x.oy === oxOy && (markaz || x.filial === D.men.filial));
+  return `${davrTugma()}
+  <div class="sonlar"><div><b>${r.length}</b>Jami</div><div><b>${n('hal')}</b>Hal qilindi</div><div><b>${n('jar')}</b>Jarayonda</div><div><b>${n('rad')}</b>Rad etildi</div><div><b>${kech}</b>Muddati o'tgan (hamma davr)</div></div>
+  <div class="ikki">
+  ${markaz ? `<section class="karta"><h2>Filiallar bo'yicha murojaatlar</h2>${izohlar()}${sana_('filial', r).map(([f, a]) => `<div><div class="qator"><span>${f}-filial</span><b class="son">${a.length}</b></div><div style="width:${a.length / eng * 100}%">${holatChiziq(a)}</div></div>`).join('') || '<p class="kich">Murojaat yo\'q.</p>'}</section>` : ''}
+  <section class="karta"><h2>Nima haqida murojaat qilishadi</h2>${mv.map(([t, a]) => `<div><div class="qator"><span>${esc(t)}</span><b class="son">${a.length}</b></div><div style="width:${a.length / engM * 100}%"><div class="yol"><i style="flex:1"></i></div></div></div>`).join('') || '<p class="kich">Murojaat yo\'q.</p>'}</section>
+  <section class="karta"><h2>Plan bajarilishi, ${oyNomi(oxOy).toLowerCase()}</h2>${reja.map(x => chiziq(x.filial + '-filial', foiz(x.amalda_tonna, x.reja_tonna))).join('')}</section>
+  <section class="karta"><h2>Eng ko'p murojaat qilganlar</h2><table><tr><th>Xodim</th><th class="son">Jami</th><th class="son">Hal</th><th class="son">Jarayon</th><th class="son">Rad</th></tr>${sana_('tabel', r).slice(0, 10).map(([, a]) => `<tr><td>${esc(a[0].ism)}<br><span class="kich">${a[0].filial}-filial</span></td><td class="son">${a.length}</td>${['hal', 'jar', 'rad'].map(k => `<td class="son">${a.filter(m => guruh(m) === k).length}</td>`).join('')}</tr>`).join('')}</table></section></div>`;
+}
+function yangiliklar() {
+  return `${D.men.rol === 'markaz' ? `<section class="karta tor"><h2>Yangilik qo'shish</h2><label>Sarlavha<input id="ys" maxlength="150"></label><label>Matn<textarea id="ym"></textarea></label><button class="asos" id="yq">Hammaga chiqarish</button></section>` : ''}
+  ${D.yangiliklar.map(y => `<section class="karta tor"><h2>${esc(y.sarlavha)}</h2><p>${esc(y.matn)}</p><p class="kich">${sana(y.sana.slice(0, 10))}</p></section>`).join('')}`;
+}
+
+// ---------- Chizish ----------
+const TABLAR = {
+  xodim: [['asosiy', 'Asosiy', asosiy], ['oylik', 'Oylik', oylikEkran], ['murojaat', 'Murojaat', murojaatEkran], ['yangilik', 'Yangilik', yangiliklar]],
+  boshqa: [['royxat', 'Murojaatlar', royxat], ['tahlil', 'Tahlil', tahlil], ['yangilik', 'Yangilik', yangiliklar]],
+};
+function chiz() {
+  if (!D) {
+    $('#app').innerHTML = `<form class="kir" id="kir"><div class="karta"><h1 style="font-size:24px;line-height:1.2">O'zbekko'mir xodimlari dasturi</h1>
+      <label>Tabel raqami<input id="tabel" inputmode="numeric" autocomplete="username" required></label>
+      <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+      <button class="asos">Kirish</button></div></form>`;
+    return;
+  }
+  const T = TABLAR[D.men.rol] || TABLAR.boshqa, t = T.find(x => x[0] === tab) || T[0];
+  tab = t[0];
+  $('#app').innerHTML = `<div class="qobiq"><aside><header><div class="bosh"><div><b>${esc(D.men.ism)}</b><span>${esc(D.men.lavozim)}${D.men.rol === 'xodim' ? `, ${D.men.filial}-filial, tabel ${esc(D.men.tabel)}` : ''}</span></div><button id="yangila">Yangilash</button><button id="chiq">Chiqish</button></div></header>
+    <nav><div>${T.map(x => `<button data-tab="${x[0]}" ${x === t ? 'aria-current="page"' : ''}>${x[1]}</button>`).join('')}</div></nav></aside><main>${t[2]()}</main></div>`;
+}
+
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  chaqir('kirish', [$('#tabel').value, $('#pin').value], r => { saqla(r.token); tab = ''; filial = ''; filtr = 'menda'; oy = ''; D = r.malumot; chiz(); });
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.tab) { tab = d.tab; chiz(); scrollTo(0, 0); }
+  else if (d.davr) { davr = +d.davr; qayta(); }
+  else if (d.oy) { oy = d.oy; chiz(); }
+  else if (d.filtr) { filtr = d.filtr; chiz(); }
+  else if (d.amal) chaqir('amal', [token, d.id, d.amal, $('#j_' + d.id).value], yangila('Saqlandi, xodim buni koʻradi.'));
+  else if (b.id === 'yangila') chaqir('malumot', [token], yangila('Yangilandi.'));
+  else if (b.id === 'chiq') chaqir('chiqish', [token], () => { saqla(''); D = null; chiz(); });
+  else if (b.id === 'yubor') chaqir('murojaatYubor', [token, { tur: $('#tur').value, mavzu: $('#mavzu').value, matn: $('#matn').value, markazga: $('#markazga').checked }], yangila('Murojaat yuborildi.'));
+  else if (b.id === 'yq') chaqir('yangilikQosh', [token, $('#ys').value, $('#ym').value], yangila('Yangilik chiqarildi.'));
+});
+// Davr almashganda yozilayotgan murojaat o'chib ketmasin.
+function qayta() {
+  const ids = ['tur', 'mavzu', 'matn'], eski = ids.map(i => ($('#' + i) || {}).value), belgi = ($('#markazga') || {}).checked;
+  chiz();
+  if ($('#matn')) { ids.forEach((i, k) => $('#' + i).value = eski[k]); $('#markazga').checked = belgi; turAlmashdi(); }
+}
+function turAlmashdi() { const g = $('#tur').value === "G'oya"; $('#markazL').hidden = g; $('#markazL').style.display = g ? 'none' : ''; $('#goyaI').hidden = !g; }
+document.addEventListener('change', e => {
+  if (e.target.id === 'filial') { filial = e.target.value; chiz(); }
+  if (e.target.id === 'tur') turAlmashdi();
+});
+document.addEventListener('input', e => {
+  if (e.target.id !== 'sur') return;
+  const o = D.oylik.find(x => x.oy === oy) || D.oylik[D.oylik.length - 1];
+  $('#surF').textContent = e.target.value + '%'; $('#surN').textContent = pul(hisob(o, +e.target.value).qolga);
+});
+
+try { token = sessionStorage.getItem('t') || ''; } catch (e) {}
+chiz();
+if (token) chaqir('malumot', [token], yangila());
+</script>
+</body>
+</html>
