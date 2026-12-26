@@ -56,6 +56,7 @@ input[type=range]{width:100%;height:32px;accent-color:var(--act)}
 .bel2{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)}.bel2 input{width:20px;height:20px;margin:0}
 #xabar{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:460px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;z-index:5}
 #xabar:empty{display:none}
+#pin{-webkit-text-security:disc} /* type=password bo'lsa, Chrome boshqa ilova parolini to'ldirib qo'yadi */
 .kir{max-width:380px;margin:8vh auto 0;padding:16px}
 /* Telefon: menyu pastda, barmoq yetadigan joyda */
 @media (max-width:899px){
@@ -103,7 +104,7 @@ const TARTIB = [['hal', 'Hal qilindi'], ['jar', 'Jarayonda'], ['rad', 'Rad etild
 
 let xt;
 function xabar(s) { $('#xabar').textContent = s; clearTimeout(xt); xt = setTimeout(() => $('#xabar').textContent = '', 5000); }
-function saqla(t) { token = t; try { t ? sessionStorage.setItem('t', t) : sessionStorage.removeItem('t'); } catch (e) {} }
+function saqla(t) { token = t; try { t ? sessionStorage.setItem('xodim_token', t) : sessionStorage.removeItem('xodim_token'); } catch (e) {} }
 
 function chaqir(nom, args, ok) {
   if (band) return;
@@ -254,7 +255,7 @@ function chiz() {
   if (!D) {
     $('#app').innerHTML = `<form class="kir" id="kir"><div class="karta"><h1 style="font-size:24px;line-height:1.2">O'zbekko'mir xodimlari dasturi</h1>
       <label>Tabel raqami<input id="tabel" inputmode="numeric" autocomplete="username" required></label>
-      <label>PIN<input id="pin" type="password" inputmode="numeric" autocomplete="current-password" required></label>
+      <label>PIN<input id="pin" type="text" inputmode="numeric" autocomplete="off" maxlength="8" required></label>
       <button class="asos">Kirish</button></div></form>`;
     return;
   }
@@ -298,7 +299,7 @@ document.addEventListener('input', e => {
   $('#surF').textContent = e.target.value + '%'; $('#surN').textContent = pul(hisob(o, +e.target.value).qolga);
 });
 
-try { token = sessionStorage.getItem('t') || ''; } catch (e) {}
+try { token = sessionStorage.getItem('xodim_token') || ''; } catch (e) {}
 chiz();
 if (token) chaqir('malumot', [token], yangila());
 </script>
