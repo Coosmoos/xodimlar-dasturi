@@ -171,6 +171,9 @@ dialog::backdrop{background:#000a}
 @keyframes yalt{0%,70%,100%{filter:none}82%{filter:brightness(1.45)}}
 @keyframes uch{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-62px);opacity:0}}
 @keyframes ayl{to{transform:rotate(360deg)}}
+.kvad{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:640px}.kvad>button{display:flex;flex-direction:column;gap:5px;text-align:left;align-items:stretch;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:13px;min-width:0;min-height:min(46vw,300px);line-height:1.25}.kvad>button>b{font-size:.9375rem}.kvad strong{font-size:min(1.5rem,5.4vw);margin-top:auto}.kvad small{font-size:.75rem;color:var(--ink2);font-weight:400}.kvad .tarkib{height:12px;width:100%}.kvB .ik{width:34px;height:34px;padding:7px;border-radius:10px;background:var(--act);color:#fff}.kvL{display:flex;flex-wrap:wrap;gap:2px 9px}.kvL span{display:flex;align-items:center}.kvad>:only-child{grid-column:1/-1}
+.itq{display:grid;gap:3px;font-weight:400}.itq>div{display:flex;justify-content:space-between;gap:6px;font-size:.8125rem}.itq span{display:flex;align-items:center;min-width:0;color:var(--ink2)}.itq b{white-space:nowrap}.itq .nuq,.kvL .nuq{flex:none;width:8px;height:8px;margin-right:5px}.kvad .itq{margin-top:auto}dialog .itq>div{font-size:.9375rem;padding:4px 0;border-bottom:1px solid var(--line)}
+.taq{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;text-align:center;margin:8px 0;max-width:420px}.taq b{font-size:.75rem;color:var(--ink2)}.taq span{border-radius:9px;padding:7px 0;font-size:.875rem;font-weight:600;background:color-mix(in srgb,var(--h) 24%,var(--card));border-bottom:3px solid var(--h)}.taq .hali{background:none;border:1px dashed var(--line);color:var(--ink2);font-weight:400}
 .tarix{list-style:none;margin:0;padding:0;font-size:1rem;display:grid}
 .tarix li{border-left:3px solid var(--line);padding:0 0 14px 16px;position:relative}
 .tarix li:last-child{padding-bottom:0}
@@ -606,7 +609,7 @@ function sahnaChiz(el, k, yaqin, holat = holatim()) {
   const b = tajriba().b, rasm = xotira.ol('rasm_' + D.men.tabel);
   if (k.tur === 'rasm' && rasm) el.innerHTML = `<img src="${esc(rasm)}" alt="Mening rasmim">`;
   else if (k.tur !== 'odamcha') el.innerHTML = gem(b);
-  else import('./odamcha.js?v=3').then(m => el.isConnected && m.korsat(el, { jins: k.jins, kasb: k.kasb, holat, texnika: !!k.texnika, kaska: k.kaska, kamzul: k.kamzul, kiyim: k.kiyim, kozoynak: !!k.kozoynak }, yaqin)).catch(() => el.innerHTML = gem(b));
+  else import('./odamcha.js?v=4').then(m => el.isConnected && m.korsat(el, { jins: k.jins, kasb: k.kasb, holat, texnika: !!k.texnika, kaska: k.kaska, kamzul: k.kamzul, kiyim: k.kiyim, kozoynak: !!k.kozoynak }, yaqin)).catch(() => el.innerHTML = gem(b));
 }
 // ---------- Davomat holatlari ----------
 const HOLAT = {
@@ -615,6 +618,24 @@ const HOLAT = {
 };
 const hk = y => y ? y.holat : 'yoq';
 const holatNomi = y => y && /^oldindan/.test(y.bosqich) ? { oldindan: "Oldindan ogohlantirish: ko'rilmoqda", oldindan_ha: 'Oldindan ogohlantirish: tasdiqlandi', oldindan_rad: 'Oldindan ogohlantirish: qabul qilinmadi' }[y.bosqich] : y && y.bosqich === 'korilmoqda' ? "Kelmadi, sababini rahbar ko'ryapti" : HOLAT[hk(y)][0];
+// Ish tarixi: server har kunga bitta harf yuboradi (Kod.gs, KUN_HARF)
+const KUN_HOLAT = { i: 'ishda', d: 'dam', t: 'tatil', b: 'bssiz', k: 'kasal', u: 'uzrli', q: 'kelmadi', s: 'sababsiz', '-': 'yoq' };
+function ishSoni(t) {
+  const n = h => [...t.kunlar].filter(c => h.includes(c)).length;
+  return { ishda: n('i'), dam: n('d'), tatil: n('t'), kasal: n('k'), bssiz: n('b'), kelmadi: n('uqs'), yoq: n('-'), soat: n('i') * (D.sozlama.smena_soat || 8) };
+}
+const kunBor = n => n ? n + ' kun' : "yo'q";
+function ishQatorlari(t) {
+  const n = ishSoni(t);
+  return [['Ishlash kerak', t.norma + ' kun'], ['Ishladi', n.ishda + ' kun', 'ishda'], ['Dam oldi', n.dam + ' kun', 'dam'], ["Mehnat ta'tili", kunBor(n.tatil), 'tatil'], ['Balnishniy', kunBor(n.kasal), 'kasal'],
+    ...(n.bssiz ? [["Haqsiz ta'til", n.bssiz + ' kun', 'bssiz']] : []), ...(n.kelmadi ? [['Kelmadi', n.kelmadi + ' kun', 'sababsiz']] : []), ...(n.yoq ? [['Belgilanmagan', n.yoq + ' kun', 'yoq']] : []), ['Jami vaqt', n.soat + ' soat']]
+    .map(([a, b, k]) => `<div><span>${k ? nuqta(k) : ''}${a}</span><b>${b}</b></div>`).join('');
+}
+function ishTaqvimi(t) {
+  const [y, m] = t.oy.split('-').map(Number), bosh = (new Date(Date.UTC(y, m - 1, 1)).getUTCDay() + 6) % 7, soni = new Date(Date.UTC(y, m, 0)).getUTCDate();
+  return `<div class="taq">${['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'].map(x => `<b>${x}</b>`).join('')}${'<i></i>'.repeat(bosh)}${Array.from({ length: soni }, (_, i) => { const c = t.kunlar[i], h = c && HOLAT[KUN_HOLAT[c]]; return h ? `<span style="--h:${h[1]}" title="${h[0]}" role="img" aria-label="${i + 1}-kun: ${h[0]}">${i + 1}</span>` : `<span class="hali">${i + 1}</span>`; }).join('')}</div><div class="itq">${ishQatorlari(t)}</div>`;
+}
+const ishTarixi = T => `<h3>${oyNomi(T[0].oy)}, bugungacha</h3>${ishTaqvimi(T[0])}<details><summary>${oyNomi(T[1].oy)}</summary>${ishTaqvimi(T[1])}</details><p class="kich">Soat ${D.sozlama.smena_soat || 8} soatlik smena hisobida.</p>`;
 const nuqta = k => `<i class="nuq" style="background:${HOLAT[k][1]}"></i>`;
 function holatKarta() {
   const y = D.holatim, k = hk(y), kutish = y && y.bosqich === 'sabab_kutilmoqda', rad = y && y.bosqich === 'rad', kor = y && y.bosqich === 'korilmoqda';
@@ -629,7 +650,7 @@ function holatKarta() {
 function sahifam() {
   const men = D.men, t = tajriba(), o = D.oylik[D.oylik.length - 1], g = goyalar(), a = arizalar(), alo = g.filter(m => m.holat === ALO), ochiq = a.filter(m => guruh(m) === 'jar').length;
   const chegara = [1, 5, 10, 15, 20, 30], nishon = D.taqdirlar.slice().sort((p, q) => q.sana.localeCompare(p.sana)), ix = korinish.ixcham === 'ha', bola = D.farzandlar.filter(f => f.holat === 'tasdiqlangan').length, kut = D.farzandlar.filter(f => f.holat === 'kutilmoqda').length;
-  const oy1 = D.bugun.slice(0, 7), kelmagan = D.davomatim.filter(y => y.sana.startsWith(oy1) && ['kelmadi', 'sababsiz', 'uzrli', 'kasal', 'bssiz'].includes(y.holat)).length;
+  const it = ishSoni(D.ishTarixi[0]);
   return `<section class="qahr ${ix ? 'ix' : ''}" style="--nur:${t.b.nur};${fonUslub(rasmim(), holatim())}">
     ${ix ? '<div class="sahna" id="sahna"></div>' : ''}
     <div class="tepa"><div><h1>${esc(men.ism)}</h1><p>${esc(men.lavozim)}<br>${men.filial}-filial, tabel ${esc(men.tabel)}</p>${ix && t.bor ? `<p><b style="color:var(--nur)">${t.b.nom}</b>, ${t.yil ? t.yil + ' yil' : 'yangi'}</p>` : ''}</div>
@@ -646,7 +667,7 @@ function sahifam() {
     <button data-oyna="goya"><span>${ik('chiroq')}G'oyalar</span><b>${g.length} ta</b><small>${alo.length ? alo.length + ' ta medal' : g.length ? "Medal hali yo'q" : 'Yuborib ko\'ring'}</small></button>
     <button data-tab="murojaat"><span>${ik('xat')}Murojaat</span><b>${a.length} ta</b><small>${ochiq ? ochiq + ' ta jarayonda' : 'Hammasi yopilgan'}</small></button>
     <button data-oyna="oila"><span>${ik('oila')}Oilam</span><b>${bola} farzand</b><small>${kut ? kut + ' ta tekshiruvda' : 'Imtiyozlar uchun'}</small></button>
-    <button data-oyna="davomat"><span>${ik('kalendar')}Davomat</span><b>${kelmagan} marta</b><small>shu oy kelmagan</small></button></div>
+    <button data-oyna="davomat"><span>${ik('kalendar')}Ish tarixim</span><b>${it.ishda} kun</b><small>shu oy ishladim</small></button></div>
   ${muddatShosh() ? '' : muddatlarim()}
   ${o ? yigma('reja', `${oyNomi(o.oy)} oyidagi ish rejam`, rejaKarta(o) + (D.korxona.length ? '<h3 class="krH">Korxona rejasi qanday ketyapti</h3>' + korxonaKarta() : '')) : ''}`;
 }
@@ -725,11 +746,12 @@ const oySur = (o, n) => { const [y, m] = o.split('-').map(Number), k = y * 12 + 
 function moliyaEkran() {
   const o = mOy || D.bugun.slice(0, 7), dYoq = korinish.daromad === 'yoq', yozOch = xotira.ol('mYoz') === 'ha', R = mHammasi().filter(x => x.sana.startsWith(o) && !(dYoq && x.tur === 'k')).sort((a, b) => b.sana.localeCompare(a.sana)), S = t => R.filter(x => x.tur === t).reduce((s, x) => s + x.summa, 0), k = S('k'), c = S('c');
   const guruhla = {}; R.filter(x => x.tur === 'c').forEach(x => guruhla[x.toifa] = (guruhla[x.toifa] || 0) + x.summa);
-  const G = Object.entries(guruhla).sort((a, b) => b[1] - a[1]), ol = D.oylik.find(x => x.oy === oySur(o, -1)) || D.oylik[D.oylik.length - 1];
+  const G = Object.entries(guruhla).sort((a, b) => b[1] - a[1]), ol = D.oylik.find(x => x.oy === oySur(o, -1)) || D.oylik[D.oylik.length - 1], olH = ol && hisob(ol);
   return `<div class="oySur"><button class="belgi" data-moy="${oySur(o, -1)}" aria-label="Oldingi oy">‹</button><h1>${oyNomi(o)} ${o.slice(0, 4)}</h1><button class="belgi" data-moy="${oySur(o, 1)}" aria-label="Keyingi oy">›</button></div>
   ${dYoq ? `<div class="sonlar"><div><b style="color:var(--bad)">${pul(c)}</b>Xarajat</div></div>` : `<div class="sonlar uch"><div><b style="color:var(--good)">${pulY(pul(k).slice(0, -5))}</b>Daromad</div><div><b style="color:var(--bad)">${pul(c).slice(0, -5)}</b>Xarajat</div><div><b>${pulY((k < c ? '−' : '') + pul(Math.abs(k - c)).slice(0, -5))}</b>Qoldi</div></div>
-  <button class="koz" data-sozla="daromad" data-qiymat="${korinish.daromad === 'ha' ? 'yashir' : 'ha'}">${ik(korinish.daromad === 'ha' ? 'kozYop' : 'koz')}${korinish.daromad === 'ha' ? 'Daromadni yashirish' : "Daromadni ko'rsatish"}</button>
-  <button class="odam yakka" data-tab="oylik">${ik('pul')}<span><b>Oyligim qanday hisoblanadi</b><small>${ol ? oyNomi(ol.oy) + ': ' + pulY(pul(hisob(ol).qolga)) : ''}</small></span>›</button>`}
+  <button class="koz" data-sozla="daromad" data-qiymat="${korinish.daromad === 'ha' ? 'yashir' : 'ha'}">${ik(korinish.daromad === 'ha' ? 'kozYop' : 'koz')}${korinish.daromad === 'ha' ? 'Daromadni yashirish' : "Daromadni ko'rsatish"}</button>`}
+  <div class="kvad">${dYoq || !ol ? '' : `<button data-tab="oylik"><span class="kvB">${ik('pul')}</span><b>Oyligim qanday hisoblanadi</b><strong class="son">${pulY(pul(olH.qolga).replace(/ so'm$/, ''))}</strong><small>so'm, ${oyNomi(ol.oy).toLowerCase()}</small><span class="tarkib">${TARKIB.filter(([k]) => olH[k] > 0).map(([k, n, r]) => `<i style="flex:${olH[k]};background:${r}"></i>`).join('')}</span><small class="kvL">${TARKIB.filter(([k]) => olH[k] > 0).map(([k, n, r]) => `<span><i class="nuq" style="background:${r}"></i>${n}</span>`).join('')}</small></button>`}
+  <button data-oyna="davomat"><span class="kvB">${ik('kalendar')}</span><b>Ish tarixim, ${oyNomi(D.ishTarixi[0].oy).toLowerCase()}</b><div class="itq">${ishQatorlari(D.ishTarixi[0])}</div></button></div>
   <div class="ikki"><details class="karta yig" id="mYozD" ${yozOch ? 'open' : ''}><summary><h2>+ Yozish</h2>${ik('past')}</summary>${dYoq ? '' : `<div class="segm" role="group" aria-label="Turi"><button data-mtur="c" aria-pressed="${mTur === 'c'}">Xarajat</button><button data-mtur="k" aria-pressed="${mTur === 'k'}">Daromad</button></div>`}
     <label>Summa, so'm<input id="mSumma" inputmode="numeric" autocomplete="off" placeholder="50 000"></label>
     <label>Toifa<select id="mToifa">${TOIFA[dYoq ? 'c' : mTur].map(t => `<option>${esc(t)}</option>`).join('')}</select></label>
@@ -743,11 +765,13 @@ function mQosh(tur, toifa, summa, kun, izoh) { mQoy([...mOl(), { id: Date.now().
 
 const yigma = (id, nom, ich, rang = '', ochiq = true) => `<details class="karta yig ${rang ? 'rangli' : ''}" data-yig="${id}" ${(xotira.ol('yig_' + id) || (ochiq ? 'ha' : 'yoq')) === 'ha' ? 'open' : ''} ${rang ? `style="--p:${rang}"` : ''}><summary><h2>${nom}</h2>${ik('past')}</summary>${ich}</details>`;
 const pulY = s => korinish.daromad === 'ha' ? s : '••••••'; // daromad raqamlarini yashirish
+// Joriy oy hali tugamagan: hisob taxmin, haqiqatda ishlangan kun alohida aytiladi
+const ishladim = (o, h) => o.oy === D.ishTarixi[0].oy ? `${h.norma} ish kunidan hozircha ${ishSoni(D.ishTarixi[0]).ishda} kun ishladingiz, taxmin ${h.ishlagan} kun uchun` : `${h.norma} ish kunidan ${h.ishlagan} kun ishladingiz`;
 function rejaKarta(o) {
   const h = hisob(o), f = +o.plan_foiz, ok = f >= 100, L = 2 * Math.PI * 42, r = D.oylik.slice(-3), eng = Math.max(110, ...r.map(x => +x.plan_foiz));
   return `<div class="reja" style="--r:${ok ? 'var(--good)' : '#d9791b'}"><div class="rejaQ">
     <svg viewBox="0 0 100 100" role="img" aria-label="Reja ${f} foiz bajarildi"><circle cx="50" cy="50" r="42" stroke="var(--track)" stroke-width="10" fill="none"/><circle class="halqa" cx="50" cy="50" r="42" stroke="var(--r)" stroke-width="10" fill="none" stroke-linecap="round" transform="rotate(-90 50 50)" stroke-dasharray="${L}" style="--l:${L};--b:${L * (1 - Math.min(1, f / 100))}"/><text x="50" y="58" text-anchor="middle" font-size="24" font-weight="700" fill="var(--ink)">${f}%</text></svg>
-    <div><b class="rejaS">${ok ? (f > 100 ? `Rejadan ${f - 100}% ko'p bajardingiz` : 'Reja to\'liq bajarildi') : `100% gacha ${100 - f}% qoldi`}</b><p>${ok ? `Mukofotingiz: <b>${pulY(pul(h.mukofot))}</b>` : `100% bo'lsa, mukofot: <b>${pulY(pul(h.mukofotBolardi))}</b>`}</p><p class="kich">${h.norma} ish kunidan ${h.ishlagan} kun ishladingiz</p></div></div>
+    <div><b class="rejaS">${ok ? (f > 100 ? `Rejadan ${f - 100}% ko'p bajardingiz` : 'Reja to\'liq bajarildi') : `100% gacha ${100 - f}% qoldi`}</b><p>${ok ? `Mukofotingiz: <b>${pulY(pul(h.mukofot))}</b>` : `100% bo'lsa, mukofot: <b>${pulY(pul(h.mukofotBolardi))}</b>`}</p><p class="kich">${ishladim(o, h)}</p></div></div>
     <div class="rejaO">${r.map(x => `<div class="${x === o ? 'shu' : ''}"><b>${x.plan_foiz}%</b><i style="height:${x.plan_foiz / eng * 44}px;${+x.plan_foiz >= 100 ? 'background:var(--good)' : ''}"></i><span>${oyNomi(x.oy)}</span></div>`).join('')}</div></div>`;
 }
 function jonlantir() {
@@ -979,8 +1003,8 @@ function oylikEkran() {
     <div class="tarkib" role="img" aria-label="${TARKIB.map(([k, n]) => n + ' ' + foiz(h[k], h.jami) + ' foiz').join(', ')}">${TARKIB.filter(([k]) => h[k] > 0).map(([k, n, r]) => `<i style="flex:${h[k]};background:${r}" title="${n}: ${pul(h[k])}"></i>`).join('')}</div>
     <div class="izoh">${TARKIB.filter(([k]) => h[k] > 0).map(([k, n, r]) => `<span><i style="background:${r}"></i>${n} ${foiz(h[k], h.jami)}%</span>`).join('')}</div>
     ${h.plan < 100 ? `<p class="ogoh">Reja ${h.plan}% bajarilgan. Mukofot faqat 100% dan beriladi. 100% bo'lganda oylik ${pul(hisob(o, { plan: 100 }).qolga - h.qolga)} ko'p bo'lardi.</p>` : ''}
-    ${kam > 1 ? `<p class="kich">Shu oy ${o.qoldirilgan_kun} kun ishlamagansiz. Bu oylikni ${pul(kam)} ga kamaytirdi.</p>` : ''}</section>
-  <section class="karta"><h2>Qanday hisoblandi</h2><p class="kich">${h.norma} ish kunidan ${h.ishlagan} kun ishladingiz, hamma qism shunga qarab hisoblangan.</p><div class="hisob">
+    ${kam > 1 ? `<p class="kich">${o.qoldirilgan_kun} kun ishlamagansiz. Bu oylikni ${pul(kam)} ga kamaytirdi.</p>` : ''}</section>
+  <section class="karta"><h2>Qanday hisoblandi</h2><p class="kich">${ishladim(o, h)}. Hamma qism shu ${h.ishlagan} kunga qarab hisoblangan.</p><div class="hisob">
     ${q('1', '#2a78d6', 'Oklad', `Eng kam ish haqi ${pul(s.eng_kam_ish_haqi)} × ${String(k.oklad_karra).replace('.', ',')}`, pul(h.oklad))}
     ${q('+', '#eda100', 'Kasb ustamasi', `Koeffitsient ${String(k.koeffitsient).replace('.', ',')}: okladga ${Math.round((k.koeffitsient - 1) * 100)}% qo'shiladi`, pul(h.koef))}
     ${q('+', '#eda100', 'Staj ustamasi', h.stajF ? `${Math.floor(stajYil(o.oy))} yil staj uchun okladning ${h.stajF}%` : '1 yildan keyin boshlanadi', pul(h.staj))}
@@ -1220,13 +1244,14 @@ Object.assign(OYNA, {
   sabab: ['Nega kelmadingiz?', () => `<label>Sabab<select id="sTur"><option value="">Tanlang</option>${Object.entries(D.sabablar).map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join('')}</select></label><label>Qisqacha izoh<textarea id="sIzoh" maxlength="500"></textarea></label><label>Qachongacha (ma'lum bo'lsa)<input type="date" id="sGacha" min="${D.bugun}"></label>${faylMaydon(false)}<p class="otgan" id="hXato" role="alert"></p><button class="asos" id="sababYubor">Rahbarga yuborish</button>`],
   kelmayman: ['Kela olmayman', () => `${['tatil', 'bssiz', 'kasal', 'uzrli'].includes(hk(D.holatim)) ? `<p class="ogoh">Hozir belgilangan holatingiz: <b>${holatNomi(D.holatim)}</b>${D.holatim.gacha && !/namuna/.test(D.holatim.id) ? ', ' + sana(D.holatim.gacha) + 'gacha' : ''}. Bu kunlar uchun qayta xabar berish shart emas.</p>` : ''}<p>Mehnat ta'tilingizni filial kadrlari oldindan belgilaydi, u kuni holatingiz o'zi almashadi. Boshqa sabab bo'lsa, rahbaringizga shu yerdan xabar bering. U tasdiqlagach, davomatingizga uzrli deb yoziladi.</p><div class="yonma"><label>Qaysi kundan<input type="date" id="sKun" min="${D.bugun}" value="${D.bugun}"></label><label>Qachongacha<input type="date" id="sGacha" min="${D.bugun}"></label></div><label>Sabab<select id="sTur"><option value="">Tanlang</option>${Object.entries(D.sabablar).map(([k, t]) => `<option value="${k}">${esc(t)}</option>`).join('')}</select></label><label>Qisqacha izoh<textarea id="sIzoh" maxlength="500"></textarea></label>${faylMaydon(false)}<p class="otgan" id="hXato" role="alert"></p><button class="asos" id="kelmaymanYubor">Rahbarga yuborish</button>`],
   smena: ['Smenani belgilash', () => { const J = D.jamoa, band = x => ['tatil', 'bssiz', 'kasal', 'uzrli', 'kelmadi', 'sababsiz'].includes(hk(x.holat)); return `<p class="kich">Belgilangan xodimlarga bitta holat qo'yiladi. Ta'tildagi, betob va kelmaganlar belgisiz turadi. Kelmagan xodimni ro'yxatdan ochib, alohida belgilang.</p><button id="smHamma">Hammasini belgilash yoki olib tashlash</button><div class="royx">${J.map(x => `<label class="bel2 smq"><input type="checkbox" class="sm" value="${x.tabel}" ${band(x) ? '' : 'checked'}><span><b>${esc(x.ism)}</b><small class="hq">${nuqta(hk(x.holat))}${holatNomi(x.holat)}</small></span></label>`).join('')}</div><div class="belgila">${['ishda', 'dam'].map(k => `<button data-smena="${k}">${nuqta(k)}${HOLAT[k][0]}</button>`).join('')}</div><p class="otgan" id="hXato" role="alert"></p>`; }],
-  davomat: ['Davomatim', () => { const y = D.davomatim; return `${y.length ? `<ul class="tarix">${y.map(x => `<li><b class="hq">${nuqta(hk(x))}${holatNomi(x)}</b><br><span class="kich">${sana(x.sana.slice(0, 10))} ${x.sana.slice(11)}${x.gacha && !/namuna/.test(x.id) ? ` dan ${sana(x.gacha)}gacha` : ''}${x.sabab ? '. Sabab: ' + esc(D.sabablar[x.sabab]) : ''}${x.izoh ? ', ' + esc(x.izoh) : ''}${x.kim && x.kim !== 'Namuna' ? '. Belgiladi: ' + esc(x.kim) : ''}${x.javob ? '. Javob: ' + esc(x.javob) : ''}</span></li>`).join('')}</ul>` : "<p>Hali yozuv yo'q.</p>"}`; }],
+  davomat: ['Ish tarixim', () => { const y = D.davomatim.filter(x => !/tarix/.test(x.id)).sort((a, b) => b.sana.localeCompare(a.sana)); return `${ishTarixi(D.ishTarixi)}<h3>Rahbar belgilari</h3>${y.length ? `<ul class="tarix">${y.map(x => `<li><b class="hq">${nuqta(hk(x))}${holatNomi(x)}</b><br><span class="kich">${sana(x.sana.slice(0, 10))} ${x.sana.slice(11)}${x.gacha && !/namuna/.test(x.id) ? ` dan ${sana(x.gacha)}gacha` : ''}${x.sabab ? '. Sabab: ' + esc(D.sabablar[x.sabab]) : ''}${x.izoh ? ', ' + esc(x.izoh) : ''}${x.kim && x.kim !== 'Namuna' ? '. Belgiladi: ' + esc(x.kim) : ''}${x.javob ? '. Javob: ' + esc(x.javob) : ''}</span></li>`).join('')}</ul>` : "<p>Hali yozuv yo'q.</p>"}`; }],
   oila: ['Oilam', () => `<p>Farzandlaringizni kiriting. Kadrlar bo'limi tasdiqlagach, yangi yil sovg'asi kabi imtiyozlarda hisobga olinasiz.</p>${D.farzandlar.map(f => `<div class="qator"><span><b>${esc(f.ism)}</b><br><span class="kich">${f.tugilgan.slice(0, 4)}-yil ${sana(f.tugilgan)}${f.izoh ? '. ' + esc(f.izoh) : ''}</span></span><span class="bel"><i class="${f.holat === 'tasdiqlangan' ? 'hal' : f.holat === 'rad' ? 'rad' : 'jar'}"></i>${f.holat === 'tasdiqlangan' ? 'Tasdiqlangan' : f.holat === 'rad' ? 'Qaytarilgan' : 'Tekshiruvda'}</span></div>`).join('')}
     <h3>Farzand qo'shish</h3><label>Ismi<input id="fIsm" maxlength="80" autocomplete="off"></label><label>Tug'ilgan sanasi<input type="date" id="fSana" max="${D.bugun}"></label>${faylMaydon(true)}<p class="otgan" id="hXato" role="alert"></p><button class="asos" id="fYubor">Kadrlarga yuborish</button>`],
   anonim: ['Kod bo\'yicha javob', () => `<label>Kod<input id="aKod" placeholder="K-XXXXXXXX" autocomplete="off" autocapitalize="characters"></label><div id="aNatija" role="status"></div><p class="otgan" id="hXato" role="alert"></p><button class="asos" id="aBil">Bilish</button>`],
   xodim: ['Xodim', t => { const x = D.jamoa.find(y => y.tabel === t), y = x.holat, vak = v => D.men.rol !== 'xodim' || D.bolimim.some(b => b.id === x.bolim && b.vakolat.split(',').includes(v)); return `<div><h3>${esc(x.ism)}</h3><p class="kich">${esc(x.lavozim)}, ${x.filial}-filial, ${esc(bolimNomi(x.bolim))}, tabel ${esc(x.tabel)}</p></div>
     <section class="holat" style="--h:${HOLAT[hk(y)][1]}"><div>${nuqta(hk(y))}<b>${holatNomi(y)}</b><small>${y ? `${y.sabab ? esc(D.sabablar[y.sabab]) + (y.izoh ? ': ' + esc(y.izoh) : '') + '. ' : ''}${y.kim && y.kim !== 'Namuna' ? 'Belgiladi: ' + esc(y.kim) : ''}` : ''}</small></div>${y && y.asos ? `<button data-hujjat="${y.asos}">Hujjat</button>` : ''}</section>
     ${x.ogoh ? `<section class="holat" style="--h:#d9591b"><div><b>Kela olmasligini bildirgan</b><small>${sana(x.ogoh.sana.slice(0, 10))}${x.ogoh.gacha && x.ogoh.gacha !== x.ogoh.sana.slice(0, 10) ? ' dan ' + sana(x.ogoh.gacha) + 'gacha' : ''}. ${esc(D.sabablar[x.ogoh.sabab])}: ${esc(x.ogoh.izoh)}</small></div>${x.ogoh.asos ? `<button data-hujjat="${x.ogoh.asos}">Hujjat</button>` : ''}</section>` : ''}
+    <details><summary>Ish tarixi: shu oy ${ishSoni(x.ishTarixi[0]).ishda} kun ishladi</summary>${ishTarixi(x.ishTarixi)}</details>
     ${(x.ogoh || y && y.bosqich === 'korilmoqda') && vak('davomat') ? `<label>Izoh (rad etsangiz, majburiy)<input id="xIzoh" maxlength="300"></label><div class="tanlov"><button class="asos" data-sjavob="${(x.ogoh || y).id}" data-ha="1">Uzrli, tasdiqlash</button><button data-sjavob="${(x.ogoh || y).id}">Uzrli emas</button></div>` : ''}
     ${vak('davomat') ? `<h3>Holatini belgilash</h3><div class="belgila">${['ishda', 'dam', 'tatil', 'bssiz', 'kasal', 'kelmadi', 'sababsiz'].map(k => `<button data-belgila="${k}" data-t="${x.tabel}">${nuqta(k)}${k === 'kelmadi' ? "Kelmadi, sababini so'rash" : HOLAT[k][0]}</button>`).join('')}</div><label>Qachongacha (ta'til, betoblik uchun)<input type="date" id="xGacha" min="${D.bugun}"></label>` : ''}
     ${vak('chaqiruv') ? `<h3>Chaqirish</h3>${x.chaqiruv ? `<p class="kich">Oxirgi chaqiruv ${sana(x.chaqiruv.sana.slice(0, 10))} ${x.chaqiruv.sana.slice(11)}: ${x.chaqiruv.oqildi ? 'tanishgan, ' + x.chaqiruv.oqildi.slice(11) : 'hali tanishmagan'}</p>` : ''}<div class="yonma"><label>Qayerga<input id="cJoy" maxlength="150"></label><label>Qachon<input id="cVaqt" maxlength="60" placeholder="bugun 15:00"></label></div><label>Izoh<input id="cIzoh" maxlength="300"></label><button class="asos" data-chaqir="${x.tabel}">Xabar yuborish</button>` : ''}<p class="otgan" id="hXato" role="alert"></p>`; }],
