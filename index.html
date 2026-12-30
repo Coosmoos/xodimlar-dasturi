@@ -10,70 +10,71 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>O'zbekko'mir xodimlari (sinov)</title>
 <style>
-:root{--ink:#1c2126;--ink2:#58616b;--line:#dde1e5;--bg:#f1f3f4;--card:#fff;--act:#1f5fae;--good:#0a8a0a;--bad:#c93434;--run:#2a78d6;--track:#e4e8eb}
+:root{--ink:#1c2126;--ink2:#58616b;--line:#dde1e5;--bg:#f1f3f4;--card:#fff;--sub:#eef1f3;--line2:#aab2ba;--act:#1f5fae;--link:#1f5fae;--bar:color-mix(in srgb,var(--act) 26%,#15191d);--good:#0a8a0a;--bad:#c93434;--run:#2a78d6;--track:#e4e8eb}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
-h1,h2,h3,p{margin:0}h2{font-size:18px}h3{font-size:16px}
+body{margin:0;font:1rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+h1,h2,h3,p{margin:0}h2{font-size:1.125rem}h3{font-size:1rem}
 button,input,select,textarea{font:inherit;color:inherit}
-input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;padding:11px 12px;border:1px solid #aab2ba;border-radius:8px;background:#fff}
+input:not([type=checkbox]):not([type=range]),select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line2);border-radius:8px;background:var(--card)}
 textarea{min-height:96px;resize:vertical}
-label{display:block;font-size:14px;color:var(--ink2)}label>*{margin-top:4px}
-button{cursor:pointer;border:1px solid #aab2ba;background:#fff;border-radius:8px;padding:9px 14px;min-height:44px}
+label{display:block;font-size:0.875rem;color:var(--ink2)}label>*{margin-top:4px}
+button{cursor:pointer;border:1px solid var(--line2);background:var(--card);border-radius:8px;padding:9px 14px;min-height:44px}
 button.asos{background:var(--act);border-color:var(--act);color:#fff;font-weight:600}
 button:disabled{opacity:.5;cursor:default}
 :focus-visible{outline:3px solid #8db8ec;outline-offset:1px}
-.demo{background:#ffe9a8;text-align:center;font-size:13px;padding:4px 12px}
-header{background:var(--ink);color:#fff;padding:12px 16px}
+.demo{background:#ffe9a8;color:#3a2c00;text-align:center;font-size:0.8125rem;padding:4px 12px}
+header{background:var(--bar);color:#fff;padding:12px 16px}
 .bosh{max-width:1080px;margin:auto;display:flex;gap:10px;align-items:center}
-.bosh>div{flex:1;min-width:0}.bosh b{display:block;line-height:1.25}.bosh span{font-size:13px;color:#c3cad1}
-header button{background:transparent;color:#fff;border-color:#59626b;padding:6px 12px;font-size:14px}
+.bosh>div{flex:1;min-width:0}.bosh b{display:block;line-height:1.25}.bosh span{font-size:0.8125rem;color:#c3cad1}
+header button{background:transparent;color:#fff;border-color:#59626b;padding:6px 12px;font-size:0.875rem}
 nav button{border:0;border-radius:0;background:none}
 main{max-width:1080px;margin:auto;padding:16px;display:grid;gap:16px}
 .tor{max-width:680px;width:100%}
 .karta{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:12px;min-width:0;align-content:start}
 .ikki{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
-.kich{font-size:14px;color:var(--ink2)}
-.katta{font-size:34px;font-weight:700;line-height:1.15}
+.kich{font-size:0.875rem;color:var(--ink2)}
+.katta{font-size:min(2.125rem,8.6vw);font-weight:700;line-height:1.15}
 .qator{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
 .qator.jami{border-top:1px solid var(--line);padding-top:10px;font-weight:700}
 .son{font-variant-numeric:tabular-nums;white-space:nowrap}
 .yol{height:10px;background:var(--track);border-radius:5px;overflow:hidden;display:flex;gap:2px}
-.yol i{display:block;height:100%;background:var(--run)}
+.yol i{display:block;height:100%;background:var(--act)}
 .hal{background:var(--good)!important}.rad{background:var(--bad)!important}.jar{background:var(--run)!important}
-.izoh{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px}.izoh i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
+.izoh{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:0.875rem}.izoh i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px}
 .sonlar{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(118px,1fr))}
-.sonlar div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:14px;color:var(--ink2)}
-.sonlar b{display:block;font-size:26px;line-height:1.2;color:var(--ink)}
+.sonlar div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:0.875rem;color:var(--ink2)}
+.sonlar b{display:block;font-size:1.625rem;line-height:1.2;color:var(--ink)}
 .tanlov{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tanlov button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tanlov button[aria-pressed=true]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .tanlov select{width:auto;min-height:44px}
 .mur{border-top:1px solid var(--line);padding-top:12px;display:grid;gap:6px}
 .mur:first-of-type{border-top:0;padding-top:0}
 .mur p{overflow-wrap:anywhere;white-space:pre-line}
-.bel{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}.bel i{width:10px;height:10px;border-radius:50%}
+.bel{display:inline-flex;align-items:center;gap:6px;font-size:0.875rem;font-weight:600;white-space:nowrap}.bel i{width:10px;height:10px;border-radius:50%}
 .otgan{color:var(--bad);font-weight:600}
 .javob{background:var(--bg);border-radius:8px;padding:10px 12px}
-summary{cursor:pointer;color:var(--act);font-size:14px;padding:6px 0}
-ol{margin:4px 0 0;padding-left:20px;font-size:14px}
-table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--ink2);font-weight:500}td,th{padding:7px 6px 7px 0;border-bottom:1px solid var(--line)}td.son,th.son{text-align:right}
-.jad{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
-.jad table{font-size:14px;border-collapse:separate;border-spacing:0}
-.jad th{background:#eef1f3;color:var(--ink);text-align:center;vertical-align:middle;min-width:58px;font-weight:600;line-height:1.25}
+summary{cursor:pointer;color:var(--link);font-size:0.875rem;padding:6px 0}
+ol{margin:4px 0 0;padding-left:20px;font-size:0.875rem}
+table{width:100%;border-collapse:collapse;font-size:0.9375rem}th{text-align:left;font-size:0.8125rem;color:var(--ink2);font-weight:500}td,th{padding:7px 6px 7px 0;border-bottom:1px solid var(--line)}td.son,th.son{text-align:right}
+.jad{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.jad table{font-size:0.875rem;border-collapse:separate;border-spacing:0}
+.jad th{background:var(--sub);color:var(--ink);text-align:center;vertical-align:middle;min-width:58px;font-weight:600;line-height:1.25}
 .jad td,.jad th{padding:8px;border-right:1px solid var(--line)}
-.jad .nom{position:sticky;left:0;z-index:1;text-align:left;min-width:170px;max-width:240px;background:#fff;white-space:normal}
-.jad th.nom{background:#eef1f3}.jad tr.jami td{font-weight:700;background:#f6f7f8}
+.jad .nom{position:sticky;left:0;z-index:1;text-align:left;min-width:170px;max-width:240px;background:var(--card);white-space:normal}
+.jad th.nom{background:var(--sub)}.jad tr.jami td{font-weight:700;background:var(--sub)}
 input[type=range]{width:100%;height:32px;accent-color:var(--act)}
-.bel2{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)}.bel2 input{width:20px;height:20px;margin:0}
-#xabar{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:460px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;z-index:5}
+.bel2{display:flex;gap:10px;align-items:center;font-size:0.9375rem;color:var(--ink)}.bel2 input{width:20px;height:20px;margin:0}
+#xabar{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:460px;background:var(--bar);color:#fff;padding:12px 16px;border-radius:10px;z-index:5}
 #xabar:empty{display:none}
 #pin{-webkit-text-security:disc} /* type=password bo'lsa, Chrome boshqa ilova parolini to'ldirib qo'yadi */
 .kir{max-width:380px;margin:8vh auto 0;padding:16px}
 /* Telefon: menyu pastda, barmoq yetadigan joyda */
 @media (max-width:899px){
 aside{display:contents}
-nav{position:fixed;left:0;right:0;bottom:0;z-index:2;background:#fff;border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.keng{display:none}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:2;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 nav div{display:flex}
-nav button{flex:1;min-height:58px;padding:6px 2px;font-size:14px;color:var(--ink2);border-top:3px solid transparent}
+nav button{flex:1 1 auto;min-width:0;min-height:58px;padding:6px 1px;font-size:min(.875rem,3.8vw);color:var(--ink2);border-top:3px solid transparent}
 nav button[aria-current]{color:var(--ink);font-weight:700;border-color:var(--act)}
 main{padding-bottom:84px}
 #xabar{bottom:74px}
@@ -82,25 +83,106 @@ main{padding-bottom:84px}
 /* Kompyuter: menyu chapda, murojaat matni va javob maydoni yonma-yon */
 @media (min-width:900px){
 .qobiq{display:grid;grid-template-columns:240px minmax(0,1fr)}
-aside{background:var(--ink);position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+aside{background:var(--bar);position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
 .bosh{flex-wrap:wrap}.bosh>div{flex:1 0 100%;padding-bottom:6px}.bosh button{flex:1}
 nav{padding:8px 0}
 nav button{display:block;width:100%;text-align:left;color:#c3cad1;padding:12px 16px;border-left:4px solid transparent}
-nav button:hover{background:#2a3138}
-nav button[aria-current]{color:#fff;font-weight:600;background:#2f3740;border-color:#6fa8ea}
+nav button:hover{background:#ffffff14}
+nav button[aria-current]{color:#fff;font-weight:600;background:#ffffff1f;border-color:#fff}
 main{width:100%;max-width:1240px;margin:0;padding:24px;align-content:start}
 .mur.ish{grid-template-columns:minmax(0,1fr) 420px;column-gap:24px}
 .mur.ish>*{grid-column:1}.mur.ish>.karta{grid-column:2;grid-row:1/span 6;align-self:start}
 }
+
+/* Tungi rejim */
+html[data-tun]{color-scheme:dark;--ink:#e8ebee;--ink2:#a9b3bd;--line:#2d343b;--line2:#4d5862;--bg:#0f1316;--card:#181d22;--sub:#222930;--track:#323a42;--good:#3fb950;--bad:#f47c78;--run:#5b9cf0;--link:var(--och)}
+.belgi{width:44px;padding:0!important;font-size:1.25rem!important;display:grid;place-items:center}
+@media (min-width:900px){header .belgi.tel{display:none}}
+/* Sozlamalar */
+.ranglar{display:flex;flex-wrap:wrap;gap:12px}
+.ranglar button{width:48px;height:48px;border-radius:50%;padding:0;border:3px solid var(--card);box-shadow:0 0 0 1px var(--line2);background:var(--r)}
+.ranglar button[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink)}
+/* Sahifam */
+.profil{display:flex;gap:14px;align-items:center}
+.rasm{flex:none;width:60px;height:60px;border-radius:50%;background:var(--act);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.375rem}
+.faxr{position:relative;overflow:hidden;border-radius:16px;color:#fff;background:radial-gradient(120% 90% at 50% 20%,#2a2f35,#0d1013 70%);padding:20px 16px;display:grid;justify-items:center;text-align:center;gap:6px}
+.faxr>*{position:relative}
+.faxr .gem{width:min(210px,56vw)}
+.faxr .yil{font-size:3.25rem;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+.faxr h2{font-size:1.5rem;color:var(--nur)}
+.faxr p{max-width:46ch;color:#d7dde2}
+.pog{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;width:100%;max-width:560px;margin-top:10px;font-size:.8125rem;color:#aeb7bf}
+.pog span{display:grid;gap:5px;justify-items:center;line-height:1.25}
+.pog i{display:block;width:100%;height:8px;border-radius:4px;background:#ffffff22;overflow:hidden}
+.pog i b{display:block;height:100%;background:var(--nur);border-radius:4px;transform-origin:left;animation:tol 1.1s .3s cubic-bezier(.2,.8,.2,1) both}
+.pog .shu{color:#fff;font-weight:700}
+@keyframes tol{from{transform:scaleX(0)}}
+.gem{display:block;overflow:visible}
+.gem .shula{transform-box:fill-box;transform-origin:center;animation:nafas 3.4s ease-in-out infinite}
+.gem .qirra{animation:yalt 3.6s ease-in-out infinite;animation-delay:var(--k)}
+.gem .uch{animation:uch 3s linear infinite;animation-delay:var(--k)}
+.gem .nurlar{transform-origin:0 0;animation:ayl 26s linear infinite}
+@keyframes nafas{50%{transform:scale(1.12);opacity:.75}}
+@keyframes yalt{0%,70%,100%{filter:none}82%{filter:brightness(1.45)}}
+@keyframes uch{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),-62px);opacity:0}}
+@keyframes ayl{to{transform:rotate(360deg)}}
+.tarix{list-style:none;margin:0;padding:0;font-size:1rem;display:grid}
+.tarix li{border-left:3px solid var(--line);padding:0 0 14px 16px;position:relative}
+.tarix li:last-child{padding-bottom:0}
+.tarix li::before{content:"";position:absolute;left:-8px;top:6px;width:13px;height:13px;border-radius:50%;background:var(--line2)}
+.tarix li.biz{border-color:var(--act)}.tarix li.biz::before{background:var(--act)}
+.medal{display:grid;grid-template-columns:72px 1fr;gap:14px;align-items:center;border:1px solid #d9a520;background:color-mix(in srgb,#f2b632 14%,var(--card));border-radius:12px;padding:14px}
+.medal svg{width:72px;overflow:visible}.medal .yul{transform-box:fill-box;transform-origin:center;animation:nafas 2.6s ease-in-out infinite}
+/* Kirish animatsiyasi: ko'mir bo'laklari yig'iladi va ichidan cho'g' olib yonadi */
+#splash{position:fixed;inset:0;z-index:20;background:#0c0f12;color:#fff;display:grid;place-content:center;justify-items:center;gap:6px;overflow:hidden;transition:opacity .35s,visibility .35s}
+#splash.yop{opacity:0;visibility:hidden}
+#splash.yop *{animation:none}
+#splash .gem{width:170px}
+#splash .qirra{fill:var(--qora);animation:yigil .75s cubic-bezier(.2,.9,.25,1) both,yon .7s .7s ease-out forwards;animation-delay:var(--k),calc(.65s + var(--k))}
+#splash .shula{animation:shula .9s .75s ease-out both}
+#splash .uch{animation-delay:calc(1s - var(--k) * .12)}
+@keyframes yigil{from{transform:translate(var(--dx),var(--dy)) rotate(var(--b));opacity:0}}
+@keyframes yon{to{fill:var(--cho);stroke:var(--cho)}}
+@keyframes shula{from{opacity:0;transform:scale(.3)}}
+#splash b{font-size:2rem;letter-spacing:.01em;animation:chiq .6s .75s both}
+#splash small{font-size:.9375rem;color:#aeb7bf;animation:chiq .6s .95s both}
+@keyframes chiq{from{opacity:0;transform:translateY(12px)}}
+#splash .iz{width:150px;height:3px;border-radius:2px;background:#ffffff1f;overflow:hidden;margin-top:14px}
+#splash .iz::before{content:"";display:block;height:100%;width:45%;border-radius:2px;background:linear-gradient(90deg,#ff5a1f,#ffc14d);animation:yur 1.1s ease-in-out infinite}
+@keyframes yur{from{transform:translateX(-100%)}to{transform:translateX(330%)}}
+#splash .qat{position:absolute;left:-5%;right:-5%;bottom:0;height:26vh;width:110%}
+#splash .qat path{animation:kotar 1s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--k)}
+@keyframes kotar{from{transform:translateY(100%)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
 <div class="demo">Sinov namunasi, rasmiy xizmat emas. Xodimlar va oyliklar o'ylab topilgan.</div>
+<div id="splash" role="status" aria-label="Dastur yuklanmoqda"></div>
 <div id="app"></div>
 <div id="xabar" role="status"></div>
 <script>
 const API = 'https://script.google.com/macros/s/AKfycbw6U12gtOxhJpT51N4HwT2HjsoLgNLIPyjyRDu8qFJkfUEc5cbLe-9fcD2H8048Zexx/exec';
 let D = null, token = '', tab = '', davr = 30, filtr = 'menda', filial = '', oy = '', band = false;
+// ---------- Ko'rinish sozlamalari (shu qurilmada saqlanadi) ----------
+const RANGLAR = { kok: ["Ko'k", '#1f5fae', '#86baf7'], yashil: ['Yashil', '#0b7550', '#62cda5'], sariq: ["Cho'g'", '#a94f08', '#f4aa68'], binafsha: ['Binafsha', '#6546b3', '#bda8f5'], qizil: ['Anor', '#a02c48', '#f394aa'] };
+const HARF = [87.5, 100, 112.5, 125, 140];
+const xotira = {
+  ol(k) { try { return localStorage.getItem('xodim_' + k); } catch (e) { return null; } },
+  qoy(k, v) { try { v == null ? localStorage.removeItem('xodim_' + k) : localStorage.setItem('xodim_' + k, v); } catch (e) {} },
+};
+const korinish = { rejim: xotira.ol('rejim') || 'auto', rang: RANGLAR[xotira.ol('rang')] ? xotira.ol('rang') : 'kok', harf: HARF.includes(+xotira.ol('harf')) ? +xotira.ol('harf') : 100 };
+const tunQurilma = matchMedia('(prefers-color-scheme: dark)');
+function bezat() {
+  const h = document.documentElement, [, rang, och] = RANGLAR[korinish.rang];
+  h.toggleAttribute('data-tun', korinish.rejim === 'tun' || (korinish.rejim === 'auto' && tunQurilma.matches));
+  h.style.setProperty('--act', rang); h.style.setProperty('--link', rang); h.style.setProperty('--och', och);
+  if (h.hasAttribute('data-tun')) h.style.setProperty('--link', och);
+  h.style.fontSize = korinish.harf + '%';
+}
+tunQurilma.addEventListener('change', bezat);
+bezat();
+
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
 const pul = n => Math.round(n).toString().replace(/\B(?=(\d{3})+$)/g, ' ') + " so'm";
@@ -108,13 +190,46 @@ const OYLAR = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Se
 const oyNomi = o => OYLAR[+o.slice(5, 7) - 1];
 const sana = s => +s.slice(8, 10) + '-' + oyNomi(s).toLowerCase() + s.slice(10);
 const kunFarq = (a, b) => Math.round((Date.parse(a.slice(0, 10)) - Date.parse(b.slice(0, 10))) / 864e5);
-const guruh = m => m.holat === "Choralar ko'rildi" || m.holat === 'Tushuntirildi' ? 'hal' : m.holat === 'Rad etildi' ? 'rad' : 'jar';
+const ALO = "A'lo deb baholandi";
+const guruh = m => ["Choralar ko'rildi", 'Tushuntirildi', "Ma'qullandi", ALO].includes(m.holat) ? 'hal' : m.holat === 'Rad etildi' ? 'rad' : 'jar';
 const foiz = (a, b) => b ? Math.round(a / b * 100) : 0;
 const TARTIB = [['hal', 'Hal qilindi'], ['jar', 'Jarayonda'], ['rad', 'Rad etildi']];
 
-let xt;
+let xt, joriyLogin = '';
 function xabar(s) { $('#xabar').textContent = s; clearTimeout(xt); xt = setTimeout(() => $('#xabar').textContent = '', 5000); }
-function saqla(t) { token = t; try { t ? sessionStorage.setItem('xodim_token', t) : sessionStorage.removeItem('xodim_token'); } catch (e) {} }
+function saqla(t) { token = t; try { t ? sessionStorage.setItem('xodim_token', t) : sessionStorage.removeItem('xodim_token'); } catch (e) {} xotira.qoy('token', t && xotira.ol('esla') ? t : null); }
+
+// Ko'mir bo'lagi: xodim bosqichi va kirish animatsiyasi shu shakldan foydalanadi.
+const N = { A: [-8, -44], B: [26, -38], C: [44, -8], D: [34, 28], E: [2, 44], F: [-32, 32], G: [-44, -4], H: [-30, -34], P: [-6, -12], Q: [16, -4], R: [-4, 16] };
+const QIRRA = ['ABP', 'BQP', 'BCQ', 'CDQ', 'DRQ', 'DER', 'EFR', 'FGR', 'GPR', 'GHP', 'HAP', 'PQR'];
+const QORA = ['#3a4149', '#262c32', '#444c55', '#1d2227', '#2f363d'];
+const BOSQICH = [
+  { nom: 'Yangi safdosh', yil: 0, nur: '#c3ccd4', soya: '#8a97a3', rang: ['#59636d', '#3c444c', '#6d7882', '#2c3339', '#4a535c'], uch: 0, soz: "Jamoaga xush kelibsiz! Har bir katta yo'l birinchi qadamdan boshlanadi." },
+  { nom: 'Uchqun', yil: 1, nur: '#ffb08a', soya: '#e2521c', rang: ['#4a3a36', '#7a3520', '#2f2b2b', '#b5441b', '#3b302e'], uch: 4, soz: "Siz jamoaning uchqunisiz. Mehnatingiz bilan iz qoldira boshladingiz!" },
+  { nom: "Cho'g'", yil: 5, nur: '#ff9a5c', soya: '#ff5a1f', rang: ['#c23c12', '#8a2a10', '#e8591c', '#6a2010', '#d94a15'], uch: 7, soz: "Cho'g'dek barqaror! Hamkasblaringiz sizga ishonadi, tajribangiz jamoaga tayanch." },
+  { nom: 'Alanga', yil: 10, nur: '#ffc14d', soya: '#ff8a1f', rang: ['#ff9d2e', '#e8641a', '#ffb84a', '#cf4d14', '#f58220'], uch: 11, soz: "O'n yildan ortiq mehnat! Siz atrofingizga ham ilhom va quvvat berasiz." },
+  { nom: "Mash'al", yil: 15, nur: '#ffdc7a', soya: '#ffc02e', rang: ['#ffd566', '#f2a922', '#ffe9a6', '#dd8c12', '#ffc53d'], uch: 14, soz: "Siz yoshlarga yo'l ko'rsatadigan mash'alsiz. Korxona tarixida sizning ham hissangiz bor!" },
+  { nom: 'Olmos', yil: 20, nur: '#a9e4ff', soya: '#5cc4ff', rang: ['#d8f3ff', '#8fd3f7', '#ffffff', '#5fb4e6', '#b7e6fb'], uch: 10, soz: "Yillar ko'mirni olmosga aylantiradi. Siz O'zbekko'mirning eng qimmatli boyligisiz!" },
+];
+const markaz_ = q => [0, 1].map(k => [...q].reduce((s, h) => s + N[h][k], 0) / 3);
+function gem(b, splash) {
+  const id = 'g' + b.yil + (splash ? 's' : '');
+  return `<svg class="gem" viewBox="-70 -70 140 130" aria-hidden="true"><defs><radialGradient id="${id}"><stop offset="0" stop-color="${b.soya}" stop-opacity=".75"/><stop offset="1" stop-color="${b.soya}" stop-opacity="0"/></radialGradient></defs>
+    <circle class="shula" r="68" fill="url(#${id})"/>
+    ${b.yil === 20 ? `<g class="nurlar" stroke="${b.nur}" stroke-opacity=".45" stroke-width="1.5" stroke-linecap="round">${Array.from({ length: 12 }, (_, i) => `<path d="M0-${52 + i % 2 * 4}V-${62 + i % 2 * 7}" transform="rotate(${i * 30})"/>`).join('')}</g>` : ''}
+    ${QIRRA.map((q, i) => { const [x, y] = markaz_(q), f = b.rang[i * 3 % 5], k = QORA[i * 3 % 5];
+      return `<polygon class="qirra" points="${[...q].map(h => N[h].join()).join(' ')}" fill="${f}" stroke="${splash ? k : f}" stroke-width=".6" style="--k:${(i * (splash ? .035 : .28)).toFixed(3)}s;--dx:${(x * 3.2).toFixed(0)}px;--dy:${(y * 3.2).toFixed(0)}px;--b:${i % 2 ? 50 : -50}deg;--qora:${k};--cho:${f}"/>`; }).join('')}
+    ${Array.from({ length: b.uch }, (_, i) => `<circle class="uch" cx="${(i * 37 % 76) - 38}" cy="${-8 - i * 13 % 26}" r="${1.2 + i % 3 * .6}" fill="${b.nur}" style="--k:${(-i * .41).toFixed(2)}s;--x:${i % 2 ? 9 : -9}px" opacity="0"/>`).join('')}</svg>`;
+}
+let splashVaqt = 0;
+function splash(och) {
+  const el = $('#splash');
+  if (och) {
+    splashVaqt = Date.now();
+    el.innerHTML = `<svg class="qat" viewBox="0 0 1200 260" preserveAspectRatio="none" aria-hidden="true"><path style="--k:.05s" fill="#15191d" d="M0 90 180 40 390 100 640 50 860 110 1040 60 1200 100V260H0Z"/><path style="--k:.15s" fill="#1c2126" d="M0 150 240 110 470 165 720 120 960 170 1200 130V260H0Z"/><path style="--k:.3s" fill="#7a2c10" d="M0 196 260 172 520 204 800 176 1200 200V208L800 184 520 212 260 180 0 204Z"/><path style="--k:.25s" fill="#101316" d="M0 204 260 180 520 212 800 184 1200 208V260H0Z"/></svg>${gem(BOSQICH[3], true)}<b>O'zbekko'mir</b><small>Xodimlar dasturi</small><div class="iz"></div>`;
+    el.classList.remove('yop');
+  } else setTimeout(() => el.classList.add('yop'), Math.max(0, 1900 - (Date.now() - splashVaqt)));
+}
 
 function chaqir(nom, args, ok) {
   if (band) return;
@@ -127,6 +242,7 @@ function chaqir(nom, args, ok) {
     .catch(() => ({ xato: "Serverga ulanib bo'lmadi. Internetni tekshirib, qayta urinib ko'ring." }))
     .then(r => {
       tugadi();
+      if (r.xato) $('#splash').classList.add('yop');
       if (!r.xato) ok(r.natija);
       else if (/KIRISH_KERAK/.test(r.xato)) { saqla(''); D = null; chiz(); xabar('Qaytadan kiring.'); }
       else xabar(r.xato);
@@ -176,8 +292,9 @@ function murojaat(m) {
     ${menda ? `<div class="karta" style="background:var(--bg)">
       <label>Javob yoki sabab<textarea id="j_${m.id}"></textarea></label>
       <div class="tanlov">${m.holat !== "Ko'rilmoqda" ? `<button data-amal="qabul" data-id="${m.id}">Qabul qilish</button>` : ''}
-      <button class="asos" data-amal="hal" data-id="${m.id}">Choralar ko'rildi</button>
-      <button data-amal="tush" data-id="${m.id}">Tushuntirildi</button>
+      ${m.tur === "G'oya" ? `<button class="asos" data-amal="alo" data-id="${m.id}">A'lo: medal berish</button>` : ''}
+      <button ${m.tur === "G'oya" ? '' : 'class="asos"'} data-amal="hal" data-id="${m.id}">${m.tur === "G'oya" ? "Ma'qullash" : "Choralar ko'rildi"}</button>
+      ${m.tur === "G'oya" ? '' : `<button data-amal="tush" data-id="${m.id}">Tushuntirildi</button>`}
       <button data-amal="rad" data-id="${m.id}">Rad etish</button>
       ${D.men.rol === 'filial' ? `<button data-amal="uzat" data-id="${m.id}">Markazga uzatish</button>` : ''}</div></div>` : ''}
   </article>`;
@@ -199,6 +316,54 @@ function asosiy() {
     <section class="karta"><h2>Ochiq murojaatlarim: ${ochiq.length}</h2>${ochiq.slice(-3).reverse().map(m => `<div class="qator"><span>${esc(m.tur)}: ${esc(m.mavzu)}<br><span class="kich">${muddat(m)}</span></span><span class="bel"><i class="jar"></i>${esc(m.holat)}</span></div>`).join('')}<button data-tab="murojaat">Murojaat yuborish</button></section>
     ${y ? `<section class="karta"><h2>So'nggi yangilik</h2><h3>${esc(y.sarlavha)}</h3><p>${esc(y.matn)}</p><p class="kich">${sana(y.sana.slice(0, 10))}</p></section>` : ''}
   </div>`;
+}
+// ---------- Sahifam: tajriba, g'oyalar, medal ----------
+function muddatHisob(boshi, oxiri) {
+  const [a, b, k] = boshi.split('-').map(Number), [c, d, q] = oxiri.split('-').map(Number);
+  const oy = Math.max(0, (c - a) * 12 + d - b - (q < k ? 1 : 0));
+  return { oy, yil: Math.floor(oy / 12), matn: [Math.floor(oy / 12) && Math.floor(oy / 12) + ' yil', oy % 12 && oy % 12 + ' oy'].filter(Boolean).join(' ') || "1 oydan kam" };
+}
+const oyMatn = oy => [Math.floor(oy / 12) && Math.floor(oy / 12) + ' yil', oy % 12 && oy % 12 + ' oy'].filter(Boolean).join(' ') || '0';
+const boshHarf = ism => ism.split(' ').map(x => x[0] || '').join('').slice(0, 2).toUpperCase();
+function sahifam() {
+  const men = D.men, bor = /^\d{4}-\d\d-\d\d$/.test(men.ish_boshi), t = bor ? muddatHisob(men.ish_boshi, D.bugun) : null;
+  const n = bor ? BOSQICH.reduce((k, b, i) => t.yil >= b.yil ? i : k, 0) : 0, b = BOSQICH[n], keyin = BOSQICH[n + 1];
+  const joylar = (men.boshqa_tajriba || '').split(';').map(x => x.trim().split('|')).filter(x => /^\d{4}-\d{4}$/.test(x[0]));
+  const boshqaOy = joylar.reduce((s, x) => { const [p, q] = x[0].split('-'); return s + (q - p) * 12; }, 0);
+  const goya = D.murojaatlar.filter(m => m.tur === "G'oya"), mur = D.murojaatlar.filter(m => m.tur !== "G'oya"), alo = goya.filter(m => m.holat === ALO), o = D.oylik[D.oylik.length - 1];
+  const chegara = [1, 5, 10, 15, 20, 30];
+  return `<section class="karta"><div class="profil"><div class="rasm" aria-hidden="true">${esc(boshHarf(men.ism))}</div><div><h1 style="font-size:1.375rem;line-height:1.25">${esc(men.ism)}</h1><p>${esc(men.lavozim)}</p><p class="kich">${men.filial}-filial, login: xodim_${esc(men.tabel)}</p></div></div></section>
+  ${bor ? `<section class="faxr" style="--nur:${b.nur}">${gem(b)}
+    <div><span class="yil" data-san="${t.yil || ''}">${t.yil || '1'}</span> <b>${t.yil ? 'yil' : 'yilgacha'}</b></div><h2>${b.nom}</h2><p>${b.soz}</p>
+    <div class="pog">${BOSQICH.slice(1).map((x, i) => { const f = Math.max(0, Math.min(1, (t.oy / 12 - chegara[i]) / (chegara[i + 1] - chegara[i]))); return `<span class="${i + 1 === n ? 'shu' : ''}"><i><b style="width:${f * 100}%"></b></i>${x.nom}<br>${chegara[i]}–${chegara[i + 1]} yil</span>`; }).join('')}</div>
+    <p class="kich" style="color:#d7dde2">${keyin ? `"${keyin.nom}" bosqichigacha ${oyMatn(keyin.yil * 12 - t.oy)}` : "Siz eng yuqori bosqichdasiz!"}</p></section>` : ''}
+  ${alo.map(m => `<section class="medal"><svg viewBox="0 0 80 96" aria-hidden="true"><path d="M22 4h14l8 34H32zM58 4H44l-8 34h12z" fill="var(--act)"/><circle cx="40" cy="62" r="29" fill="#d9a520"/><circle cx="40" cy="62" r="23" fill="#f7c948"/><path class="yul" d="m40 45 5 11 12 1-9 8 3 12-11-6-11 6 3-12-9-8 12-1z" fill="#fff"/></svg>
+    <div><h2>Innovator medali</h2><p>Tabriklaymiz! G'oyangiz a'lo deb baholandi. Siz kabi izlanuvchan xodimlar korxonani oldinga olib boradi.</p><p class="kich">"${esc(m.matn)}"</p>${m.javob ? `<p class="kich"><b>Rahbariyat:</b> ${esc(m.javob)}</p>` : ''}</div></section>`).join('')}
+  <div class="ikki"><section class="karta"><h2>Ish tajribam</h2>${bor ? `<p>Umumiy: <b>${oyMatn(t.oy + boshqaOy)}</b></p>` : ''}<ul class="tarix">
+    ${bor ? `<li class="biz"><b>O'zbekko'mir</b>, ${esc(men.lavozim)}<br><span class="kich">${men.ish_boshi.slice(0, 4)}-yil ${sana(men.ish_boshi)}dan beri, ${t.matn}</span></li>` : ''}
+    ${joylar.slice().reverse().map(x => `<li><b>${esc(x[1] || '')}</b>, ${esc(x[2] || '')}<br><span class="kich">${x[0].replace('-', '–')}</span></li>`).join('') || '<li><span class="kich">Boshqa joydagi tajriba kiritilmagan.</span></li>'}</ul></section>
+  <section class="karta"><h2>Murojaatlarim</h2><div><span class="katta">${mur.length}</span> ta</div>${mur.length ? holatChiziq(mur) + izohlar(mur) : ''}<button data-tab="murojaat">Barchasini ko'rish</button></section>
+  <section class="karta"><h2>Innovatsion g'oyalarim</h2><div><span class="katta">${goya.length}</span> ta</div><p>Ma'qullangan: <b>${goya.filter(m => guruh(m) === 'hal').length}</b>, medal olgan: <b>${alo.length}</b></p>
+    ${goya.slice(-3).reverse().map(m => `<div class="qator"><span>${esc(m.matn.slice(0, 70))}${m.matn.length > 70 ? '…' : ''}</span><span class="bel"><i class="${guruh(m)}"></i>${esc(m.holat)}</span></div>`).join('')}<button data-goya="1">Yangi g'oya yuborish</button></section>
+  ${o ? `<section class="karta"><h2>${oyNomi(o.oy)} oyligi, taxminan</h2><div class="katta son">${pul(hisob(o, +o.plan_foiz).qolga)}</div><p class="kich">To'lov kuni: ${tolovSanasi(o.oy)}. Hozirgi plan ${o.plan_foiz}% bo'yicha.</p><button data-tab="oylik">Qanday hisoblandi</button></section>` : ''}</div>`;
+}
+function jonlantir() {
+  const el = $('[data-san]'), n = el && +el.dataset.san;
+  if (!n || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const t0 = performance.now();
+  (function qadam(t) { const p = Math.min(1, Math.max(0, (t - t0) / 1100)); el.textContent = Math.round(n * (1 - (1 - p) ** 3)); if (p < 1) requestAnimationFrame(qadam); })(t0);
+}
+
+// ---------- Sozlamalar ----------
+function sozlamalar() {
+  const tugma = (k, v, t) => `<button data-sozla="${k}" data-qiymat="${v}" aria-pressed="${String(korinish[k]) === String(v)}">${t}</button>`, h = HARF.indexOf(korinish.harf);
+  return `<h1 style="font-size:1.375rem">Sozlamalar</h1><div class="ikki">
+  <section class="karta"><h2>Rejim</h2><div class="tanlov" role="group" aria-label="Rejim">${tugma('rejim', 'kun', 'Kunduzgi')}${tugma('rejim', 'tun', 'Tungi')}${tugma('rejim', 'auto', 'Qurilmadagidek')}</div></section>
+  <section class="karta"><h2>Dastur rangi: ${RANGLAR[korinish.rang][0]}</h2><div class="ranglar" role="group" aria-label="Rang">${Object.entries(RANGLAR).map(([k, r]) => `<button data-sozla="rang" data-qiymat="${k}" aria-pressed="${korinish.rang === k}" aria-label="${esc(r[0])}" style="--r:${r[1]}"></button>`).join('')}</div></section>
+  <section class="karta"><h2>Harf o'lchami: ${korinish.harf}%</h2><div class="tanlov"><button data-sozla="harf" data-qiymat="${HARF[h - 1] || ''}" ${h ? '' : 'disabled'} aria-label="Kichiklashtirish">A−</button><button data-sozla="harf" data-qiymat="${HARF[h + 1] || ''}" ${h < HARF.length - 1 ? '' : 'disabled'} aria-label="Kattalashtirish" style="font-size:1.25rem">A+</button><button data-sozla="harf" data-qiymat="100">Odatdagi</button></div><p>Matn shu kattalikda ko'rinadi.</p></section>
+  <section class="karta"><h2>Kirish va chiqish</h2><p class="kich">Hozir kirgan: ${esc(D.men.ism)}</p>
+    <label class="bel2"><input type="checkbox" id="esla" ${xotira.ol('esla') ? 'checked' : ''}>Shu qurilmada eslab qolish</label><p class="kich">Login yozilib turadi va 6 soatgacha qayta kirish so'ralmaydi. Umumiy kompyuterda yoqmang.</p>
+    <button id="almash">Boshqa login bilan kirish</button><button id="chiq">Dasturdan chiqish</button></section></div>`;
 }
 function oylikEkran() {
   if (!D.oylik.length) return `<section class="karta"><p>Oylik ma'lumoti hali kiritilmagan.</p></section>`;
@@ -299,7 +464,7 @@ function statistika() {
   const katak = U.flatMap(u => u[2] ? [[u[1], yil - 1], [u[1], yil]] : [[u[1], yil]]);
   const chiq = n => `<td class="son">${n || '–'}</td>`;
   const jami = k => D.mavzular.reduce((s, _, i) => s + son(2, i + 1, k, yil), 0), avval = D.mavzular.reduce((s, _, i) => s + son(2, i + 1, 'yo el og', yil - 1), 0);
-  return `<h1 style="font-size:22px">Murojaatlar statistikasi</h1>
+  return `<h1 style="font-size:1.375rem">Murojaatlar statistikasi</h1>
   <div class="tanlov" role="group" aria-label="Chorak">${tanlov.map(c => `<button data-chorak="${c}" aria-pressed="${c === chorak}">${c.slice(0, 4)}-yil ${RIM[c[5]]} chorak${c === joriy ? ' (joriy)' : ''}</button>`).join('')}</div>
   <p class="kich">${F[chorak] && D.hisobot.some(q => q.yil + '-' + q.chorak === chorak) ? 'Choraklik hisobotdagi raqamlar.' : ''} Shu chorakda dastur orqali kelgan murojaatlar: <b>${soni[chorak] || 0}</b>${soni[chorak] ? ', jadvalga avtomatik qo\'shilgan' : ''}.</p>
   <div class="sonlar"><div><b>${jami('yo el og')}</b>Jami${avval ? `, ${yil - 1}-yilda ${avval}` : ''}</div><div><b>${jami('chora')}</b>Choralar ko'rildi</div><div><b>${jami('tush')}</b>Tushuntirildi</div><div><b>${jami('rad')}</b>Rad etildi</div><div><b>${jami('jar')}</b>Ko'rib chiqilmoqda</div></div>
@@ -316,33 +481,39 @@ function yangiliklar() {
 }
 
 // ---------- Chizish ----------
+const SOZ = ['sozlama', 'Sozlamalar', sozlamalar];
 const TABLAR = {
-  xodim: [['asosiy', 'Asosiy', asosiy], ['oylik', 'Oylik', oylikEkran], ['murojaat', 'Murojaat', murojaatEkran], ['yangilik', 'Yangilik', yangiliklar]],
-  markaz: [['royxat', 'Murojaatlar', royxat], ['statistika', 'Statistika', statistika], ['tahlil', 'Tahlil', tahlil], ['yangilik', 'Yangilik', yangiliklar]],
-  boshqa: [['royxat', 'Murojaatlar', royxat], ['tahlil', 'Tahlil', tahlil], ['yangilik', 'Yangilik', yangiliklar]],
+  xodim: [['asosiy', 'Asosiy', asosiy], ['oylik', 'Oylik', oylikEkran], ['murojaat', 'Murojaat', murojaatEkran], ['yangilik', 'Yangilik', yangiliklar], ['sahifam', 'Sahifam', sahifam], SOZ],
+  markaz: [['royxat', 'Murojaatlar', royxat], ['statistika', 'Statistika', statistika], ['tahlil', 'Tahlil', tahlil], ['yangilik', 'Yangilik', yangiliklar], SOZ],
+  boshqa: [['royxat', 'Murojaatlar', royxat], ['tahlil', 'Tahlil', tahlil], ['yangilik', 'Yangilik', yangiliklar], SOZ],
 };
 function chiz() {
   if (!D) {
-    $('#app').innerHTML = `<form class="kir" id="kir"><div class="karta"><h1 style="font-size:24px;line-height:1.2">O'zbekko'mir xodimlari dasturi</h1>
-      <label>Login<input id="tabel" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>
+    $('#app').innerHTML = `<form class="kir" id="kir"><div class="karta"><h1 style="font-size:1.5rem;line-height:1.2">O'zbekko'mir xodimlari dasturi</h1>
+      <label>Login<input id="tabel" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" value="${esc(xotira.ol('esla') && xotira.ol('login') || '')}" required></label>
       <label>PIN<input id="pin" type="text" inputmode="numeric" autocomplete="off" maxlength="8" required></label>
       <button class="asos">Kirish</button></div></form>`;
     return;
   }
   const T = TABLAR[D.men.rol] || TABLAR.boshqa, t = T.find(x => x[0] === tab) || T[0];
   tab = t[0];
-  $('#app').innerHTML = `<div class="qobiq"><aside><header><div class="bosh"><div><b>${esc(D.men.ism)}</b><span>${esc(D.men.lavozim)}${D.men.rol === 'xodim' ? `, ${D.men.filial}-filial, tabel ${esc(D.men.tabel)}` : ''}</span></div><button id="yangila">Yangilash</button><button id="chiq">Chiqish</button></div></header>
-    <nav><div>${T.map(x => `<button data-tab="${x[0]}" ${x === t ? 'aria-current="page"' : ''}>${x[1]}</button>`).join('')}</div></nav></aside><main>${t[2]()}</main></div>`;
+  $('#app').innerHTML = `<div class="qobiq"><aside><header><div class="bosh"><div><b>${esc(D.men.ism)}</b><span>${esc(D.men.lavozim)}${D.men.rol === 'xodim' ? `, ${D.men.filial}-filial, tabel ${esc(D.men.tabel)}` : ''}</span></div><button id="yangila" class="belgi" aria-label="Yangilash" title="Yangilash">↻</button><button data-tab="sozlama" class="belgi tel" aria-label="Sozlamalar" title="Sozlamalar">⚙</button></div></header>
+    <nav><div>${T.map(x => `<button data-tab="${x[0]}" ${x === SOZ ? 'class="keng"' : ''} ${x === t ? 'aria-current="page"' : ''}>${x[1]}</button>`).join('')}</div></nav></aside><main>${t[2]()}</main></div>`;
+  if (tab === 'sahifam') jonlantir();
 }
 
 document.addEventListener('submit', e => {
   e.preventDefault();
-  chaqir('kirish', [$('#tabel').value, $('#pin').value], r => { saqla(r.token); tab = ''; filial = ''; filtr = 'menda'; oy = ''; D = r.malumot; chiz(); });
+  const login = $('#tabel').value;
+  splash(true);
+  chaqir('kirish', [login, $('#pin').value], r => { splash(false); xotira.qoy('login', xotira.ol('esla') ? login : null); joriyLogin = login; saqla(r.token); tab = ''; filial = ''; filtr = 'menda'; oy = ''; D = r.malumot; chiz(); });
 });
 document.addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   const d = b.dataset;
   if (d.tab) { tab = d.tab; chiz(); scrollTo(0, 0); }
+  else if (d.sozla) { if (d.qiymat) { korinish[d.sozla] = d.sozla === 'harf' ? +d.qiymat : d.qiymat; xotira.qoy(d.sozla, d.qiymat); bezat(); chiz(); } }
+  else if (d.goya) { tab = 'murojaat'; chiz(); $('#tur').value = "G'oya"; turAlmashdi(); scrollTo(0, 0); }
   else if (d.davr) { davr = +d.davr; qayta(); }
   else if (d.oy) { oy = d.oy; chiz(); }
   else if (d.chorak) { chorak = d.chorak; chiz(); }
@@ -350,7 +521,7 @@ document.addEventListener('click', e => {
   else if (d.filtr) { filtr = d.filtr; chiz(); }
   else if (d.amal) chaqir('amal', [token, d.id, d.amal, $('#j_' + d.id).value], yangila('Saqlandi, xodim buni koʻradi.'));
   else if (b.id === 'yangila') chaqir('malumot', [token], yangila('Yangilandi.'));
-  else if (b.id === 'chiq') chaqir('chiqish', [token], () => { saqla(''); D = null; chiz(); });
+  else if (b.id === 'chiq' || b.id === 'almash') chaqir('chiqish', [token], () => { saqla(''); D = null; chiz(); });
   else if (b.id === 'yubor') chaqir('murojaatYubor', [token, { tur: $('#tur').value, mavzu: $('#mavzu').value, hudud: $('#hudud').value, matn: $('#matn').value, markazga: $('#markazga').checked }], yangila('Murojaat yuborildi.'));
   else if (b.id === 'yq') chaqir('yangilikQosh', [token, $('#ys').value, $('#ym').value], yangila('Yangilik chiqarildi.'));
 });
@@ -364,6 +535,7 @@ function turAlmashdi() { const g = $('#tur').value === "G'oya"; $('#markazL').hi
 document.addEventListener('change', e => {
   if (e.target.id === 'filial') { filial = e.target.value; chiz(); }
   if (e.target.id === 'tur') turAlmashdi();
+  if (e.target.id === 'esla') { xotira.qoy('esla', e.target.checked ? '1' : null); xotira.qoy('login', e.target.checked ? joriyLogin || (D.men.rol === 'xodim' ? 'xodim_' : 'rahbar_') + D.men.tabel : null); saqla(token); }
 });
 document.addEventListener('input', e => {
   if (e.target.id !== 'sur') return;
@@ -372,8 +544,11 @@ document.addEventListener('input', e => {
 });
 
 try { token = sessionStorage.getItem('xodim_token') || ''; } catch (e) {}
+token = token || (xotira.ol('esla') && xotira.ol('token')) || '';
+splash(true);
 chiz();
-if (token) chaqir('malumot', [token], yangila());
+if (token) chaqir('malumot', [token], r => { yangila()(r); splash(false); });
+else splash(false);
 </script>
 </body>
 </html>
