@@ -56,6 +56,12 @@ main{max-width:1080px;margin:auto;padding:16px;display:grid;gap:16px}
 summary{cursor:pointer;color:var(--act);font-size:14px;padding:6px 0}
 ol{margin:4px 0 0;padding-left:20px;font-size:14px}
 table{width:100%;border-collapse:collapse;font-size:15px}th{text-align:left;font-size:13px;color:var(--ink2);font-weight:500}td,th{padding:7px 6px 7px 0;border-bottom:1px solid var(--line)}td.son,th.son{text-align:right}
+.jad{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:#fff}
+.jad table{font-size:14px;border-collapse:separate;border-spacing:0}
+.jad th{background:#eef1f3;color:var(--ink);text-align:center;vertical-align:middle;min-width:58px;font-weight:600;line-height:1.25}
+.jad td,.jad th{padding:8px;border-right:1px solid var(--line)}
+.jad .nom{position:sticky;left:0;z-index:1;text-align:left;min-width:170px;max-width:240px;background:#fff;white-space:normal}
+.jad th.nom{background:#eef1f3}.jad tr.jami td{font-weight:700;background:#f6f7f8}
 input[type=range]{width:100%;height:32px;accent-color:var(--act)}
 .bel2{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink)}.bel2 input{width:20px;height:20px;margin:0}
 #xabar{position:fixed;left:16px;right:16px;bottom:20px;margin:auto;max-width:460px;background:var(--ink);color:#fff;padding:12px 16px;border-radius:10px;z-index:5}
@@ -89,7 +95,7 @@ main{width:100%;max-width:1240px;margin:0;padding:24px;align-content:start}
 </style>
 </head>
 <body>
-<div class="demo">Sinov namunasi, rasmiy xizmat emas. Barcha ism va raqamlar o'ylab topilgan.</div>
+<div class="demo">Sinov namunasi, rasmiy xizmat emas. Xodimlar va oyliklar o'ylab topilgan.</div>
 <div id="app"></div>
 <div id="xabar" role="status"></div>
 <script>
@@ -102,7 +108,7 @@ const OYLAR = ['Yanvar','Fevral','Mart','Aprel','May','Iyun','Iyul','Avgust','Se
 const oyNomi = o => OYLAR[+o.slice(5, 7) - 1];
 const sana = s => +s.slice(8, 10) + '-' + oyNomi(s).toLowerCase() + s.slice(10);
 const kunFarq = (a, b) => Math.round((Date.parse(a.slice(0, 10)) - Date.parse(b.slice(0, 10))) / 864e5);
-const guruh = m => m.holat === 'Hal qilindi' ? 'hal' : m.holat === 'Rad etildi' ? 'rad' : 'jar';
+const guruh = m => m.holat === "Choralar ko'rildi" || m.holat === 'Tushuntirildi' ? 'hal' : m.holat === 'Rad etildi' ? 'rad' : 'jar';
 const foiz = (a, b) => b ? Math.round(a / b * 100) : 0;
 const TARTIB = [['hal', 'Hal qilindi'], ['jar', 'Jarayonda'], ['rad', 'Rad etildi']];
 
@@ -170,7 +176,8 @@ function murojaat(m) {
     ${menda ? `<div class="karta" style="background:var(--bg)">
       <label>Javob yoki sabab<textarea id="j_${m.id}"></textarea></label>
       <div class="tanlov">${m.holat !== "Ko'rilmoqda" ? `<button data-amal="qabul" data-id="${m.id}">Qabul qilish</button>` : ''}
-      <button class="asos" data-amal="hal" data-id="${m.id}">Hal qilindi</button>
+      <button class="asos" data-amal="hal" data-id="${m.id}">Choralar ko'rildi</button>
+      <button data-amal="tush" data-id="${m.id}">Tushuntirildi</button>
       <button data-amal="rad" data-id="${m.id}">Rad etish</button>
       ${D.men.rol === 'filial' ? `<button data-amal="uzat" data-id="${m.id}">Markazga uzatish</button>` : ''}</div></div>` : ''}
   </article>`;
@@ -213,8 +220,10 @@ function murojaatEkran() {
   const r = davrda(D.murojaatlar);
   return `<div class="ikki"><section class="karta"><h2>Yangi murojaat</h2>
     <label>Turi<select id="tur">${Object.entries(D.muddatlar).map(([t, k]) => `<option value="${esc(t)}">${esc(t)} (javob ${k} kun ichida)</option>`).join('')}</select></label>
-    <label>Mavzu<select id="mavzu">${D.mavzular.map(t => `<option>${esc(t)}</option>`).join('')}</select></label>
-    <label>Matn<textarea id="matn" maxlength="3000"></textarea></label>
+    <label>Mavzu<select id="mavzu"><option value="">Mavzuni tanlang</option>${D.mavzular.map(t => `<option>${esc(t)}</option>`).join('')}</select></label>
+    <label>Hududingiz<select id="hudud">${D.hududlar.map(t => `<option ${t === 'Toshkent' ? 'selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+    <label>Murojaat mazmuni<textarea id="matn" minlength="30" maxlength="3000" placeholder="Nima bo'ldi, qachon va qayerda? Nimani so'raysiz?"></textarea></label>
+    <p class="kich">Rahbar qo'shimcha so'ramasdan tushunadigan qilib yozing, kamida 30 belgi.</p>
     <label class="bel2" id="markazL"><input type="checkbox" id="markazga">To'g'ridan-to'g'ri markazga, filial ko'rmaydi</label>
     <p class="kich" id="goyaI" hidden>G'oya innovatsiya bo'limiga boradi.</p>
     <button class="asos" id="yubor">Yuborish</button></section>
@@ -245,6 +254,62 @@ function tahlil() {
   <section class="karta"><h2>Plan bajarilishi, ${oyNomi(oxOy).toLowerCase()}</h2>${reja.map(x => chiziq(x.filial + '-filial', foiz(x.amalda_tonna, x.reja_tonna))).join('')}</section>
   <section class="karta"><h2>Eng ko'p murojaat qilganlar</h2><table><tr><th>Xodim</th><th class="son">Jami</th><th class="son">Hal</th><th class="son">Jarayon</th><th class="son">Rad</th></tr>${sana_('tabel', r).slice(0, 10).map(([, a]) => `<tr><td>${esc(a[0].ism)}<br><span class="kich">${a[0].filial}-filial</span></td><td class="son">${a.length}</td>${['hal', 'jar', 'rad'].map(k => `<td class="son">${a.filter(m => guruh(m) === k).length}</td>`).join('')}</tr>`).join('')}</table></section></div>`;
 }
+// ---------- Murojaatlar statistikasi: choraklik hisobotdagi 7 ta jadval ----------
+let chorak = '2026-2', jadval = 1;
+const RAHBARLAR = ['Bosh direktor', "Bosh direktor birinchi o'rinbosari", "Bosh direktor o'rinbosari"];
+// Ustun: [sarlavha, kalitlar, ikki yil taqqoslanadimi]
+const JADVALLAR = [
+  ['Rahbarlar', "Rahbariyat ko'rib chiqqan murojaatlar", 'Rahbar', () => RAHBARLAR, [['Jami', 'og yo el', 1], ["Og'zaki (shaxsiy va sayyor qabul)", 'og', 1], ['Yozma', 'yo', 1], ['Elektron', 'el', 1]]],
+  ['Masalalar', "Ko'tarilgan masalalar va ko'rib chiqish natijalari", 'Masala', () => D.mavzular, [['Jami', 'yo el og', 1], ['Yozma', 'yo', 1], ['Elektron', 'el', 1], ["Og'zaki", 'og', 1],
+    ['Nazoratga olingan', 'chora tush rad jar'], ["Choralar ko'rildi", 'chora'], ['Tushuntirildi', 'tush'], ['Rad etildi', 'rad'], ["Ko'rib chiqilmoqda", 'jar'], ['Takroriy', 'tak'], ['Muddati buzilgan', 'mud']]],
+  ['Hududlar', "Hududlar bo'yicha", 'Hudud', () => D.hududlar, [['Jami', 'jis yur', 1], ['Jismoniy shaxslar', 'jis', 1], ['Yuridik shaxslar', 'yur', 1], ['Yozma', 'yo'], ['Elektron', 'el'],
+    ["Og'zaki jami", 'lich say mas ish'], ['Rahbar shaxsiy qabuli', 'lich'], ['Rahbar sayyor qabuli', 'say'], ["Mas'ul xodim qabuli", 'mas'], ['Ishonch telefoni', 'ish'],
+    ["Markaziy apparatda ko'rilgan", 'mar'], ['Hududiy idoraga yuborilgan', 'hud'], ['Tegishli idoraga yuborilgan', 'teg'], ["Ko'rib chiqilmoqda", 'jar'], ['Vazirlar Mahkamasidan', 'vm', 1], ["O'tkazilgan sayyor qabullar", 'sayq', 1]]],
+  ['Masala × hudud', 'Masalalar va hududlar kesimida', 'Masala', () => D.mavzular, () => [['Jami', D.hududlar.map((_, i) => 'h' + (i + 1)).join(' '), 1], ...D.hududlar.map((h, i) => [h, 'h' + (i + 1), 1])]],
+  ['Turlari', "Murojaat turlari bo'yicha", 'Hudud', () => D.hududlar, [['Jami', 'ja jsh jt ya ysh yt', 1], ['Jismoniy: jami', 'ja jsh jt', 1], ['Jismoniy: ariza', 'ja', 1], ['Jismoniy: shikoyat', 'jsh', 1], ['Jismoniy: taklif', 'jt', 1],
+    ['Yuridik: jami', 'ya ysh yt', 1], ['Yuridik: ariza', 'ya', 1], ['Yuridik: shikoyat', 'ysh', 1], ['Yuridik: taklif', 'yt', 1]]],
+  ['Virtual qabulxona', 'Xalq va Virtual qabulxona orqali kelganlar', 'Kanal', () => ['Xalq qabulxonasi', 'Virtual qabulxona'], [['Jami', 'qan tush teg rad kor jar'], ['Qanoatlantirilgan', 'qan'], ['Tushuntirish berilgan', 'tush'],
+    ["Tegishliligi bo'yicha yuborilgan", 'teg'], ['Rad etilgan', 'rad'], ["Ko'rmasdan qoldirilgan yoki anonim", 'kor'], ["Ko'rib chiqilmoqda", 'jar'], ['Muddati buzilgan', 'mud']]],
+  ['Javobgarlik', "Murojaatlar bilan ishlashda javobgarlikka tortilganlar", 'Tur', () => ['Xodimlar soni'], [['Jarima', 'jarima', 1], ['Xayfsan', 'xayf', 1], ['Lavozimidan ozod etish', 'lav', 1], ['Intizomiy jami', 'jarima xayf lav', 1],
+    ["Ma'muriy", 'mam', 1], ['Jinoiy', 'jin', 1], ['Jami', 'jarima xayf lav mam jin', 1]]],
+];
+const chorakKalit = m => m.sana.slice(0, 4) + '-' + Math.ceil(+m.sana.slice(5, 7) / 3);
+const rasmiy = m => m.tur !== "G'oya"; // g'oya qonun bo'yicha murojaat emas, innovatsiya bo'limida alohida yuradi
+// Bitta murojaat qaysi jadvalning qaysi katagiga qo'shiladi.
+function kataklar(m) {
+  const mv = D.mavzular.indexOf(m.mavzu) + 1 || 6, h = D.hududlar.indexOf(m.hudud) + 1 || 11, yopiq = guruh(m) !== 'jar';
+  const holat = !yopiq ? 'jar' : m.holat === 'Rad etildi' ? 'rad' : m.holat === 'Tushuntirildi' ? 'tush' : 'chora';
+  const tugadi = yopiq && m.tarix.length ? m.tarix[m.tarix.length - 1].sana.slice(0, 10) : D.bugun;
+  return [[1, 1, 'el'], [2, mv, 'el'], [2, mv, holat], [3, h, 'jis'], [3, h, 'el'], [3, h, yopiq ? 'mar' : 'jar'], [4, mv, 'h' + h],
+    [5, h, { Ariza: 'ja', Shikoyat: 'jsh', Taklif: 'jt' }[m.tur]], ...(tugadi > m.muddat ? [[2, mv, 'mud']] : [])];
+}
+function statistika() {
+  const F = {}, qosh = (ch, t, r, k, n) => { const x = F[ch] = F[ch] || {}, j = [t, r, k].join('|'); x[j] = (x[j] || 0) + n; };
+  // 6-jadval faylda bitta qator: "x" xalq, "v" virtual qabulxona ustunlari.
+  D.hisobot.forEach(q => q.jadval === '6' ? qosh(q.yil + '-' + q.chorak, 6, q.ustun[0] === 'x' ? 1 : 2, q.ustun.slice(1), +q.qiymat) : qosh(q.yil + '-' + q.chorak, q.jadval, q.qator, q.ustun, +q.qiymat));
+  const jonli = D.murojaatlar.filter(rasmiy), soni = {};
+  jonli.forEach(m => { const c = chorakKalit(m); soni[c] = (soni[c] || 0) + 1; kataklar(m).forEach(k => qosh(c, ...k, 1)); });
+  const joriy = D.bugun.slice(0, 4) + '-' + Math.ceil(+D.bugun.slice(5, 7) / 3);
+  const oxirgiYil = Math.max(...D.hisobot.map(q => +q.yil), 0);
+  const tanlov = [...new Set([...D.hisobot.filter(q => +q.yil === oxirgiYil).map(q => q.yil + '-' + q.chorak), ...Object.keys(soni), joriy])].sort();
+  if (!tanlov.includes(chorak)) chorak = joriy;
+  const [yil, ch] = chorak.split('-').map(Number), RIM = ['', 'I', 'II', 'III', 'IV'];
+  const son = (t, r, kalit, y) => kalit.split(' ').reduce((s, k) => s + ((F[y + '-' + ch] || {})[[t, r, k].join('|')] || 0), 0);
+  const [, nomi, birinchi, qatorlar, ust] = JADVALLAR[jadval - 1], U = typeof ust === 'function' ? ust() : ust, Q = qatorlar();
+  const katak = U.flatMap(u => u[2] ? [[u[1], yil - 1], [u[1], yil]] : [[u[1], yil]]);
+  const chiq = n => `<td class="son">${n || '–'}</td>`;
+  const jami = k => D.mavzular.reduce((s, _, i) => s + son(2, i + 1, k, yil), 0), avval = D.mavzular.reduce((s, _, i) => s + son(2, i + 1, 'yo el og', yil - 1), 0);
+  return `<h1 style="font-size:22px">Murojaatlar statistikasi</h1>
+  <div class="tanlov" role="group" aria-label="Chorak">${tanlov.map(c => `<button data-chorak="${c}" aria-pressed="${c === chorak}">${c.slice(0, 4)}-yil ${RIM[c[5]]} chorak${c === joriy ? ' (joriy)' : ''}</button>`).join('')}</div>
+  <p class="kich">${F[chorak] && D.hisobot.some(q => q.yil + '-' + q.chorak === chorak) ? 'Choraklik hisobotdagi raqamlar.' : ''} Shu chorakda dastur orqali kelgan murojaatlar: <b>${soni[chorak] || 0}</b>${soni[chorak] ? ', jadvalga avtomatik qo\'shilgan' : ''}.</p>
+  <div class="sonlar"><div><b>${jami('yo el og')}</b>Jami${avval ? `, ${yil - 1}-yilda ${avval}` : ''}</div><div><b>${jami('chora')}</b>Choralar ko'rildi</div><div><b>${jami('tush')}</b>Tushuntirildi</div><div><b>${jami('rad')}</b>Rad etildi</div><div><b>${jami('jar')}</b>Ko'rib chiqilmoqda</div></div>
+  <div class="tanlov" role="group" aria-label="Jadval">${JADVALLAR.map((j, i) => `<button data-jadval="${i + 1}" aria-pressed="${jadval === i + 1}">${i + 1}. ${j[0]}</button>`).join('')}</div>
+  <h2>${jadval}-jadval. ${nomi}</h2>
+  <div class="jad" tabindex="0" role="region" aria-label="${esc(nomi)}"><table><thead><tr><th class="nom" rowspan="2">${birinchi}</th>${U.map(u => `<th ${u[2] ? 'colspan="2"' : 'rowspan="2"'}>${esc(u[0])}</th>`).join('')}</tr>
+  <tr>${U.filter(u => u[2]).map(() => `<th>${yil - 1}</th><th>${yil}</th>`).join('')}</tr></thead><tbody>
+  ${Q.map((q, i) => `<tr><td class="nom">${esc(q)}</td>${katak.map(([k, y]) => chiq(son(jadval, i + 1, k, y))).join('')}</tr>`).join('')}
+  ${Q.length > 1 ? `<tr class="jami"><td class="nom">Jami</td>${katak.map(([k, y]) => chiq(Q.reduce((s, _, i) => s + son(jadval, i + 1, k, y), 0))).join('')}</tr>` : ''}</tbody></table></div>`;
+}
 function yangiliklar() {
   return `${D.men.rol === 'markaz' ? `<section class="karta tor"><h2>Yangilik qo'shish</h2><label>Sarlavha<input id="ys" maxlength="150"></label><label>Matn<textarea id="ym"></textarea></label><button class="asos" id="yq">Hammaga chiqarish</button></section>` : ''}
   ${D.yangiliklar.map(y => `<section class="karta tor"><h2>${esc(y.sarlavha)}</h2><p>${esc(y.matn)}</p><p class="kich">${sana(y.sana.slice(0, 10))}</p></section>`).join('')}`;
@@ -253,6 +318,7 @@ function yangiliklar() {
 // ---------- Chizish ----------
 const TABLAR = {
   xodim: [['asosiy', 'Asosiy', asosiy], ['oylik', 'Oylik', oylikEkran], ['murojaat', 'Murojaat', murojaatEkran], ['yangilik', 'Yangilik', yangiliklar]],
+  markaz: [['royxat', 'Murojaatlar', royxat], ['statistika', 'Statistika', statistika], ['tahlil', 'Tahlil', tahlil], ['yangilik', 'Yangilik', yangiliklar]],
   boshqa: [['royxat', 'Murojaatlar', royxat], ['tahlil', 'Tahlil', tahlil], ['yangilik', 'Yangilik', yangiliklar]],
 };
 function chiz() {
@@ -279,16 +345,18 @@ document.addEventListener('click', e => {
   if (d.tab) { tab = d.tab; chiz(); scrollTo(0, 0); }
   else if (d.davr) { davr = +d.davr; qayta(); }
   else if (d.oy) { oy = d.oy; chiz(); }
+  else if (d.chorak) { chorak = d.chorak; chiz(); }
+  else if (d.jadval) { jadval = +d.jadval; chiz(); }
   else if (d.filtr) { filtr = d.filtr; chiz(); }
   else if (d.amal) chaqir('amal', [token, d.id, d.amal, $('#j_' + d.id).value], yangila('Saqlandi, xodim buni koʻradi.'));
   else if (b.id === 'yangila') chaqir('malumot', [token], yangila('Yangilandi.'));
   else if (b.id === 'chiq') chaqir('chiqish', [token], () => { saqla(''); D = null; chiz(); });
-  else if (b.id === 'yubor') chaqir('murojaatYubor', [token, { tur: $('#tur').value, mavzu: $('#mavzu').value, matn: $('#matn').value, markazga: $('#markazga').checked }], yangila('Murojaat yuborildi.'));
+  else if (b.id === 'yubor') chaqir('murojaatYubor', [token, { tur: $('#tur').value, mavzu: $('#mavzu').value, hudud: $('#hudud').value, matn: $('#matn').value, markazga: $('#markazga').checked }], yangila('Murojaat yuborildi.'));
   else if (b.id === 'yq') chaqir('yangilikQosh', [token, $('#ys').value, $('#ym').value], yangila('Yangilik chiqarildi.'));
 });
 // Davr almashganda yozilayotgan murojaat o'chib ketmasin.
 function qayta() {
-  const ids = ['tur', 'mavzu', 'matn'], eski = ids.map(i => ($('#' + i) || {}).value), belgi = ($('#markazga') || {}).checked;
+  const ids = ['tur', 'mavzu', 'hudud', 'matn'], eski = ids.map(i => ($('#' + i) || {}).value), belgi = ($('#markazga') || {}).checked;
   chiz();
   if ($('#matn')) { ids.forEach((i, k) => $('#' + i).value = eski[k]); $('#markazga').checked = belgi; turAlmashdi(); }
 }
