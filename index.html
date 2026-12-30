@@ -133,9 +133,14 @@ html[data-tun] .segm button[aria-pressed=true]{background:#46515b}
 .qahr h1{font-size:1.25rem;line-height:1.2}.qahr p{font-size:.875rem;color:#c9d0d6;line-height:1.35}
 .unvon{display:flex;align-items:center;gap:6px;text-align:right;line-height:1.15;flex:none}
 .unvon b{display:block;font-size:1.25rem;font-variant-numeric:tabular-nums}.unvon span{color:var(--nur);font-weight:700;font-size:.9375rem}.unvon .gem{width:50px;height:50px}
-.sahnaQ{position:relative}.sahna{height:164px;margin:-8px -14px 2px;display:grid;place-items:center;min-width:0}
+.sahnaQ{position:relative}.sahna{height:236px;margin:-8px -14px 2px;display:grid;place-items:center;min-width:0}
 .sahna img{width:148px;height:148px;object-fit:cover;border-radius:50%;border:4px solid var(--nur)}
 .sahna>.gem{height:150px;width:auto}
+.odSahna{position:relative;width:100%;height:100%;display:flex;justify-content:center;align-items:flex-end;overflow:hidden}.odOdam{position:relative;height:98%;aspect-ratio:544/1120;z-index:1}.buyumli .odOdam{transform:translateX(-24%)}.odRasm{position:relative;display:block;height:100%;width:100%;transform-origin:50% 100%;animation:odNafas 3.800s ease-in-out infinite;filter:drop-shadow(0 3px 6px #0006)}@keyframes odNafas{50%{transform:scale(1.006,1.012) rotate(.35deg)}}
+.odSoya{position:absolute;left:2%;right:2%;bottom:-1.500%;height:7%;border-radius:50%;background:radial-gradient(closest-side,#000a,#0000)}.odBuyum{position:absolute;bottom:3%;left:50%;width:auto!important;border:0!important;border-radius:0!important;object-fit:contain!important;filter:drop-shadow(0 5px 6px #0007)}.sahna .odBuyum{max-width:none}.h-ishda .odBuyum{left:51%}.h-tatil .odBuyum{left:47%}.h-dam .odBuyum,.h-bssiz .odBuyum,.h-kasal .odBuyum{left:54%;z-index:2}
+.odBelgi{position:absolute;right:-6%;top:2%;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 1.250rem/1 system-ui;color:#fff;background:#d9591b;box-shadow:0 3px 8px #0006;animation:odSuz 2.200s ease-in-out infinite}.h-sababsiz .odBelgi{background:#c93434}.h-uzrli .odBelgi{background:#8a6d3b}@keyframes odSuz{50%{transform:translateY(-5px)}}.h-kasal .odRasm{filter:saturate(.72) brightness(.97) drop-shadow(0 3px 6px #0006)}
+.odSahna.yaqin{display:block}.yaqin .odOdam{position:absolute;height:330%;left:50%;top:4%;transform:translateX(-52%)}
+.yuzlar{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:8px}.yuzlar button{display:grid;justify-items:center;gap:4px;padding:6px 3px;border-radius:14px;border-color:var(--line);background:var(--card);color:var(--ink);line-height:1.200}.yuzlar i{width:64px;height:80px;border-radius:10px;background:linear-gradient(#cfd9e3,#aebccb);background-image:url(odam/yuzlar.webp?v=1);background-color:#c3cfdb;background-size:900% 100%}.yuzlar small{font-size:.75rem}.yuzlar button[aria-pressed=true]{border-color:var(--act);box-shadow:inset 0 0 0 2px var(--act);font-weight:700}
 .tahrir{position:absolute;right:0;bottom:4px;z-index:2;width:44px;height:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:#ffffff24;border-color:#ffffff55;color:#fff}
 .soz{text-align:center;color:#e4e9ed!important;}
 .pog{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;font-size:.75rem;color:#aeb7bf;margin-top:6px}
@@ -614,17 +619,43 @@ const goyalar = () => D.murojaatlar.filter(m => m.tur === "G'oya"), arizalar = (
 
 // Odamcha yoki rasm faqat shu qurilmada saqlanadi, serverga yuborilmaydi.
 const korKalit = () => 'korin_' + D.men.tabel;
+// 9 qiyofa: 3 yosh × (soqolsiz, soqolli, ayol). Tanlanmaguncha yosh ish tajribasidan taxmin qilinadi.
+const QIYOFA = ['Yosh yigit', 'Yosh yigit, soqolli', 'Yosh qiz', "O'rta yoshli erkak", "O'rta yoshli erkak, soqolli", "O'rta yoshli ayol", '50–60 yoshli erkak', '50–60 yoshli erkak, soqolli', '50–60 yoshli ayol'];
+const odamTaxmin = () => { const y = tajriba().jami / 12; return (y < 10 ? 0 : y < 22 ? 3 : 6) + (/ov(a)$|ev(a)$|(ova|eva) /.test(D.men.ism.split(' ')[0] + ' ') ? 2 : 0); };
 function rasmim() {
   let k = {};
   try { k = JSON.parse(xotira.ol(korKalit())) || {}; } catch (e) {}
-  return { tur: 'odamcha', jins: /ov(a)$|ev(a)$|(ova|eva) /.test(D.men.ism.split(' ')[0] + ' ') ? 'ayol' : 'erkak', texnika: /mashinist/i.test(D.men.lavozim), kasb: kasbim(D.men.lavozim), fon: 'auto', kaska: KASB[k.kasb || kasbim(D.men.lavozim)][1], kamzul: KASB[k.kasb || kasbim(D.men.lavozim)][2], kiyim: KASB[k.kasb || kasbim(D.men.lavozim)][3], kozoynak: false, ...k };
+  return { tur: 'odamcha', jins: /ov(a)$|ev(a)$|(ova|eva) /.test(D.men.ism.split(' ')[0] + ' ') ? 'ayol' : 'erkak', texnika: /mashinist/i.test(D.men.lavozim), kasb: kasbim(D.men.lavozim), fon: 'auto', odam: odamTaxmin(), kaska: KASB[k.kasb || kasbim(D.men.lavozim)][1], kamzul: KASB[k.kasb || kasbim(D.men.lavozim)][2], kiyim: KASB[k.kasb || kasbim(D.men.lavozim)][3], kozoynak: false, ...k };
+}
+// Odam: tayyor rasm ustiga tanlangan rangdagi kamzul va kaska qo'yiladi. KASKA_JOY: markaz, pastki chet, eni, burilishi.
+const KASKA_JOY = [[284,124,236,5],[269,122,206,2],[299,158,238,1],[271,117,190,2],[274,119,190,1],[300,152,232,0],[275,116,198,1],[279,117,200,1],[302,148,242,0]], OD_RASM = {};
+const odRasm = n => OD_RASM[n] = OD_RASM[n] || new Promise((ok, yoq) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => { delete OD_RASM[n]; yoq(new Error(n)); }; i.src = `odam/${n}.webp?v=1`; });
+const BUYUM = { konchi: 70, mexanik: 52, energetik: 64, hisobchi: 48, xavfsizlik: 66, rahbar: 64, dam: 25, tatil: 96, kasal: 36, bssiz: 24 }; // balandligi, odamga nisbatan foizda
+async function odamChiz(el, k, holat, yaqin) {
+  const n = Math.min(8, Math.max(0, +k.odam || 0)), idora = k.kasb === 'hisobchi' || k.kasb === 'rahbar', ish = !idora && ['ishda', 'kelmadi', 'sababsiz'].includes(holat), kalit = [n, ish, k.kaska, k.kamzul, k.kasb, holat, k.texnika, yaqin].join();
+  if (el.dataset.od === kalit && el.firstElementChild) return;
+  const R = await Promise.all(ish ? [n + 'i', n + 'v', n + 's', 'kaska', ...(k.kasb === 'konchi' ? ['lampa'] : [])].map(odRasm) : [odRasm(n)]);
+  if (!el.isConnected) return;
+  const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = 544; c.height = 1120; g.drawImage(R[0], 0, 0);
+  const boya = (r, rang) => { const q = document.createElement('canvas'), h = q.getContext('2d'); q.width = r.width; q.height = r.height; h.drawImage(r, 0, 0); h.globalCompositeOperation = 'multiply'; h.fillStyle = rang; h.fillRect(0, 0, q.width, q.height); h.globalCompositeOperation = 'destination-in'; h.drawImage(r, 0, 0); return q; };
+  if (ish) {
+    g.drawImage(boya(R[1], k.kamzul), 0, 0); g.drawImage(R[2], 0, 0);
+    const [x, y, w, a] = KASKA_JOY[n], h = w * R[3].height / R[3].width; g.translate(x, y); g.rotate(a * Math.PI / 180); g.drawImage(boya(R[3], k.kaska), -w / 2, -h, w, h); if (R[4]) g.drawImage(R[4], -w / 2, -h, w, h);
+  }
+  c.className = 'odRasm'; el.dataset.od = kalit;
+  const b = holat === 'ishda' ? (k.kasb === 'konchi' && !k.texnika ? '' : k.kasb) : BUYUM[holat] ? holat : '', belgi = { kelmadi: '?', sababsiz: '!', uzrli: '☎' }[holat];
+  const q = document.createElement('div'); q.className = `odSahna h-${holat} ${yaqin ? 'yaqin' : ''} ${b ? 'buyumli' : ''}`; q.setAttribute('role', 'img'); q.setAttribute('aria-label', QIYOFA[n]);
+  q.innerHTML = `${b && !yaqin ? `<img class="odBuyum" src="odam/b-${b}.webp?v=1" style="height:${BUYUM[b]}%" alt="">` : ''}<div class="odOdam"><i class="odSoya"></i></div>`;
+  q.lastElementChild.append(c); if (belgi && !yaqin) q.lastElementChild.insertAdjacentHTML('beforeend', `<b class="odBelgi">${belgi}</b>`);
+  el.replaceChildren(q);
 }
 function sahnaChiz(el, k, yaqin, holat = holatim()) {
   if (!el) return;
   const b = tajriba().b, rasm = xotira.ol('rasm_' + D.men.tabel);
+  if (k.tur !== 'odamcha') delete el.dataset.od;
   if (k.tur === 'rasm' && rasm) el.innerHTML = `<img src="${esc(rasm)}" alt="Mening rasmim">`;
   else if (k.tur !== 'odamcha') el.innerHTML = gem(b);
-  else import('./odamcha.js?v=4').then(m => el.isConnected && m.korsat(el, { jins: k.jins, kasb: k.kasb, holat, texnika: !!k.texnika, kaska: k.kaska, kamzul: k.kamzul, kiyim: k.kiyim, kozoynak: !!k.kozoynak }, yaqin)).catch(() => el.innerHTML = gem(b));
+  else odamChiz(el, k, holat, yaqin).catch(() => { if (el.isConnected) el.innerHTML = gem(b); });
 }
 // ---------- Davomat holatlari ----------
 const HOLAT = {
@@ -900,13 +931,12 @@ function fonUslub(k, holat) {
 }
 OYNA.korinish = ["Ko'rinishim", () => { const k = rasmim(), h = korHolat || holatim(), seg = (n, v, t) => `<button data-kor="${n}" data-qiymat="${v}" aria-pressed="${String(k[n]) === v}">${t}</button>`, rang = (n, t) => `<span>${t}</span><div class="ranglar" role="group" aria-label="${t} rangi">${KIYIM.map((c, i) => `<button data-kor="${n}" data-qiymat="${c}" aria-pressed="${k[n] === c}" aria-label="${RANGNOM[i]}" style="--r:${c}"></button>`).join('')}</div>`, idora = k.kasb === 'hisobchi' || k.kasb === 'rahbar';
   return `<div class="kor" style="--nur:${tajriba().b.nur};${fonUslub(k, h)}"><div class="sahna" id="sahnaT"></div></div>
-  <div class="segm">${seg('tur', 'odamcha', '3D odamcha')}${seg('tur', 'rasm', 'Rasmim')}${seg('tur', 'komir', "Ko'mir")}</div>
-  ${k.tur === 'odamcha' ? `<h3>Kasbi</h3><div class="chiplar yoyiq">${Object.entries(KASB).map(([n, [t]]) => `<button data-kasb="${n}" aria-pressed="${k.kasb === n}">${t}</button>`).join('')}</div>` : ''}
+  <div class="segm">${seg('tur', 'odamcha', '3D odam')}${seg('tur', 'rasm', 'Rasmim')}${seg('tur', 'komir', "Ko'mir")}</div>
+  ${k.tur === 'odamcha' ? `<h3>Qiyofasi</h3><div class="yuzlar" role="group" aria-label="Qiyofasi">${QIYOFA.map((t, i) => `<button data-kor="odam" data-qiymat="${i}" aria-pressed="${+k.odam === i}" aria-label="${t}"><i style="background-position:${i * 12.5}% 0"></i><small>${t.replace(/^(.*?), soqolli$/, '$1<br>soqolli')}</small></button>`).join('')}</div><h3>Kasbi</h3><div class="chiplar yoyiq">${Object.entries(KASB).map(([n, [t]]) => `<button data-kasb="${n}" aria-pressed="${k.kasb === n}">${t}</button>`).join('')}</div>` : ''}
   <h3>Orqa fon</h3><div class="fonlar"><button data-kor="fon" data-qiymat="auto" aria-pressed="${k.fon === 'auto'}"><i style="background:linear-gradient(135deg,#f0a35c,#57b9ea,#6b4fb5)"></i>O'zi moslashsin</button><button data-kor="fon" data-qiymat="qora" aria-pressed="${k.fon === 'qora'}"><i style="background:radial-gradient(#343b43,#101418)"></i>Oddiy</button>${Object.entries(FON).map(([n, [t, r]]) => `<button data-kor="fon" data-qiymat="${n}" aria-pressed="${k.fon === n}"><i style="background:url(&quot;data:image/svg+xml,${encodeURIComponent(r)}&quot;) center/cover"></i>${t}</button>`).join('')}${xotira.ol('fon_' + D.men.tabel) ? `<button data-kor="fon" data-qiymat="rasm" aria-pressed="${k.fon === 'rasm'}"><i style="background:url(&quot;${xotira.ol('fon_' + D.men.tabel)}&quot;) center/cover"></i>Mening fonim</button>` : ''}</div>
   <label>O'z rasmimni fon qilish<input type="file" id="fonFayl" accept="image/*"></label>
-  ${k.tur === 'odamcha' ? `<h3>Kiyimi</h3><div class="kiy"><span>Qiyofasi</span><div class="segm">${seg('jins', 'erkak', 'Erkak')}${seg('jins', 'ayol', 'Ayol')}</div>${idora ? '' : rang('kaska', 'Kaska')}${rang('kamzul', idora ? "Bo'yinbog'" : 'Kamzul')}${rang('kiyim', 'Kiyim')}
-    ${k.kasb === 'konchi' ? `<span>Ekskavator</span><label class="kal"><input type="checkbox" data-kork="texnika" aria-label="Ekskavator" ${k.texnika ? 'checked' : ''}><i></i></label>` : ''}<span>Ko'zoynak</span><label class="kal"><input type="checkbox" data-kork="kozoynak" aria-label="Ko'zoynak" ${k.kozoynak ? 'checked' : ''}><i></i></label></div>
-    <h3>Holatlarda qanday ko'rinadi</h3><p class="kich">Rahbar holatingizni o'zgartirsa, odamcha ham o'zi o'zgaradi. Bu yerda faqat ko'rib chiqasiz.</p><div class="chiplar yoyiq">${['ishda', 'dam', 'tatil', 'kasal', 'bssiz', 'uzrli', 'kelmadi', 'sababsiz'].map(n => `<button data-korh="${n}" aria-pressed="${h === n}">${nuqta(n)}${{ ishda: 'Ishda', dam: 'Dam', tatil: "Ta'tilda", kasal: 'Betob', bssiz: "Haqsiz ta'til", uzrli: 'Uzrli sabab', kelmadi: 'Kelmadi', sababsiz: 'Sababsiz' }[n]}</button>`).join('')}</div><p class="kich">Odamchani barmoq bilan surib aylantirsa bo'ladi.</p>` : ''}
+  ${k.tur === 'odamcha' ? `${idora && k.kasb ? '' : `<h3>Ish kiyimi</h3><div class="kiy">${rang('kaska', 'Kaska')}${rang('kamzul', 'Kamzul')}${k.kasb === 'konchi' ? `<span>Ekskavator</span><label class="kal"><input type="checkbox" data-kork="texnika" aria-label="Ekskavator" ${k.texnika ? 'checked' : ''}><i></i></label>` : ''}</div>`}
+    <h3>Holatlarda qanday ko'rinadi</h3><p class="kich">Rahbar holatingizni o'zgartirsa, odamcha ham o'zi o'zgaradi. Bu yerda faqat ko'rib chiqasiz.</p><div class="chiplar yoyiq">${['ishda', 'dam', 'tatil', 'kasal', 'bssiz', 'uzrli', 'kelmadi', 'sababsiz'].map(n => `<button data-korh="${n}" aria-pressed="${h === n}">${nuqta(n)}${{ ishda: 'Ishda', dam: 'Dam', tatil: "Ta'tilda", kasal: 'Betob', bssiz: "Haqsiz ta'til", uzrli: 'Uzrli sabab', kelmadi: 'Kelmadi', sababsiz: 'Sababsiz' }[n]}</button>`).join('')}</div>` : ''}
   ${k.tur === 'rasm' ? `<label>Rasm tanlang<input type="file" id="rasmFayl" accept="image/*"></label>` : ''}<p class="kich">Rasm va fon faqat shu qurilmada saqlanadi, boshqalarga ko'rinmaydi.</p>`; }];
 // ---------- Holat belgisi qanday qo'yilishi: panel ichidagi qisqa animatsiya ----------
 let hiTur = 'keldi';
